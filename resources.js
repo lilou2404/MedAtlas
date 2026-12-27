@@ -313,3 +313,9 @@ resource("org-meca","Mécanismes en chimie organique","Unisciel · L2 chimie org
 courseGroups[1][3][1].push("enz-ens");
 courseGroups[3][1][1].push("optique");
 courseGroups[14][1][1].push("org-meca");
+// Références supplémentaires des fiches de chapitres (27/12/2026).
+resource("asnr-unites","Les unités de mesure des rayonnements ionisants","ASNR · Recherche et expertise","https://recherche-expertise.asnr.fr/savoir-comprendre/dialogue-pedagogie/unites-mesure",{type:"Fiche institutionnelle"});
+resource("secret-droit","Droits des personnes malades et usagers du système de santé","Légifrance · Code de la santé publique","https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006154977/",{type:"Texte juridique",note:"Vérifier la version en vigueur des articles et les dispositions applicables."});
+resource("mammaire-ref","L’anatomie du sein","Institut national du cancer","https://en-www.cancer.fr/personnes-malades/les-cancers/sein/comprendre-les-cancers-du-sein/anatomie-du-sein",{type:"Dossier institutionnel"});
+resource("dent-developpement","Le développement des dents","Universités de Fribourg, Lausanne et Berne · Embryology.ch","https://embryology.ch/fr/organogenese/systeme-digestif/face-partie-superieure-intestin-anterieur/developpement-dents.html",{type:"Cours universitaire"});
+resource("plantes-ansm","Plantes médicinales — Pharmacopée française","ANSM","https://archive.ansm.sante.fr/var/ansm_site/storage/original/application/db4888b0c367709470e4bb26a546fb46.pdf",{type:"Document institutionnel",note:"Archive ; vérifier les monographies et textes actuellement applicables."});

@@ -1,8 +1,8 @@
-MedAtlas — Version 3.0 | Atlas anatomique multi-systèmes et PASS
+MedAtlas — Version 3.1 | Atlas anatomique et fiches par chapitre
 ================================================================
 
 INSTALLATION SUR GITHUB PAGES (gratuite)
-1. Décompresser l'archive MedAtlas-V3.0.1-sans-dossiers.zip sur ton appareil.
+1. Décompresser l'archive MedAtlas-V3.1-sans-dossiers.zip sur ton appareil.
 2. Ouvrir le dépôt lilou2404/MedAtlas, branche publiée par GitHub Pages.
 3. Add file > Upload files : sélectionner TOUS les fichiers décompressés
    et les importer directement à la racine du dépôt. Remplacer les anciens
@@ -18,7 +18,25 @@ INSTALLATION SUR GITHUB PAGES (gratuite)
    Pour forcer le rendu allégé : atlas-complet.html?rendu=leger
    L'ancien atlas reste à atlas3d.html, avec un lien vers le nouvel atlas.
 
-NOUVEL ATLAS
+MISE À JOUR DEPUIS LA VERSION 3.0.1
+Si la version 3.0.1 sans dossiers est déjà en ligne, utiliser plutôt
+MedAtlas-V3.1-mise-a-jour.zip : décompresser, puis importer les huit fichiers
+à la racine du dépôt en remplaçant ceux de même nom. Les modèles 3D existants
+restent intacts. Conserver les autres fichiers. Si une version plus ancienne
+est installée ou si le dépôt est incomplet, utiliser l’archive complète.
+
+NOUVEAU : COURS & FICHES
+- 91 chapitres intégrés dans les 13 matières du PASS.
+- Synthèses explicatives originales en français, sommaire, notions essentielles,
+  pièges, 21 schémas de processus et une autoévaluation corrigée par chapitre.
+- 91 flashcards supplémentaires ; recherche par sujet ou terme du cours.
+- Progression et reprise du dernier chapitre ; enregistrement local.
+- Références associées à chaque chapitre parmi 141 ressources. Les liens
+  externes donnent accès aux documents originaux et aux cours plus détaillés.
+- Ce sont des synthèses de révision, pas des polycopiés de faculté complets.
+  Relecture par des enseignants et extension du contenu encore nécessaires.
+
+ATLAS CONSERVÉ (VERSION 3.0.1)
 - 30 fichiers GLB locaux, avec 986 occurrences de maillages décodées et
   356 identifiants anatomiques distincts (incluant des groupes).
   Ces chiffres incluent les versions régionales détaillées et les deux corps ;
@@ -52,7 +70,7 @@ COURS / PASS
 - Le sélecteur Programme AMU a été retiré, même si l'ancien choix était
   enregistré. Navigation uniquement par les 13 matières auparavant retenues
   pour AMU, sous des intitulés généraux, sans numérotation nationale imposée.
-- Les 136 ressources françaises restent inchangées. Le site conserve les
+- Le catalogue comprend désormais 141 ressources françaises. Le site conserve les
   liens universitaires, anciens exercices, fiches, flashcards, QCM et planning.
 - Les références AMU demeurent uniquement dans les sources, pour traçabilité.
   Le contenu ne couvre pas forcément l'intégralité des programmes locaux.
@@ -62,7 +80,9 @@ VALIDATION ET LIMITES
 - 30/30 GLB décodés avec Three.js et MeshoptDecoder. Tous les identifiants
   anatomiques ont un intitulé français ; les maillages et leurs regroupements
   ont été conservés.
-- Tests automatisés : catalogue général, thème, personnalisation, routes,
+- Tests de la v3.1 : navigation des 91 chapitres, recherche, autoévaluation,
+  références, progression et flashcards ; ancien atlas conservé.
+- Tests automatisés de l’atlas v3.0.1 : catalogue général, thème, personnalisation, routes,
   chargement des couches, recherche, sélection, masque, détail régional,
   modèle féminin, quiz, galerie et rendu logiciel sur canvas.
 - Le navigateur Safari/iOS, le rendu WebGL réel et le déploiement GitHub Pages
