@@ -20,3 +20,11 @@ concepts, Nucleic Acids Research 37:D782–D785 (2009), doi:10.1093/nar/gkn613.
 
 Three.js 0.186.1 (MIT): https://github.com/mrdoob/three.js
 Meshoptimizer / Meshopt decoder (MIT): https://github.com/zeux/meshoptimizer
+
+V2.1: original GLB included unmodified, SHA-256:
+cc43a8b4f218bee5da78d6c1746bd21470d1d93c6878e33b4ccdbcfc7a72b98e
+The software display mode performs temporary geometry simplification from
+the same meshes for compatibility. It does not redistribute new mesh data.
+Three.js 0.186.1 distributed locally; addon import paths adapted to avoid
+an import map. MIT license supplied as LICENSE-three.txt.
+Meshopt decoder copyright (C) 2016-2026 Arseny Kapoulkine, MIT.

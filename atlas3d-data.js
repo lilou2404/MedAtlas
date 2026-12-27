@@ -1,7 +1,7 @@
 /* French catalogue for the unchanged Écorché anatomical meshes. Unknown terms remain in the
    original English and are not used in French quizzes. Mesh names are not medical validation. */
 export const MODEL_COMMIT='320805e06aee51e2e6f6b22533eb2a59d43f2d4d';
-export const MODEL_URLS=['https://cdn.jsdelivr.net/gh/Charleeh/ecorche@'+MODEL_COMMIT+'/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/'+MODEL_COMMIT+'/model/ecorche.meshopt.glb','./ecorche.meshopt.glb'];
+export const MODEL_URLS=['./ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@'+MODEL_COMMIT+'/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/'+MODEL_COMMIT+'/model/ecorche.meshopt.glb'];
 export const layerNames={bone:'Os',cartilage:'Cartilage',tooth:'Dent',eye:'Structure oculaire','deep muscles':'Muscle profond','superficial muscles':'Muscle superficiel'};
 export const regions={all:'Corps entier',head:'Tête & cou',thorax:'Thorax & rachis',pelvis:'Bassin & abdomen',arm:'Membre supérieur',hand:'Main',leg:'Membre inférieur',foot:'Pied'};
 export const normalize=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();

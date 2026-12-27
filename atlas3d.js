@@ -1,4 +1,6 @@
 import {MODEL_URLS,layerNames,regions,normalize,translatePart,regionMatches,quizKey,quizName,aliases} from './atlas3d-data.js';
+import {TapGesture} from './atlas3d-gestures.js';
+import {SoftwareRenderer} from './atlas3d-software.js';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mix=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -6,32 +8,46 @@ let stats={total:0,right:0,mistakes:{},history:[]};try{let s=JSON.parse(localSto
 const commitStats=()=>{try{localStorage.setItem('medatlas.atlas3d.v2',JSON.stringify(stats))}catch{};displayStats()};
 function displayStats(){$('#stat-right').textContent=stats.right;$('#stat-total').textContent=stats.total;$('#stat-mistakes').textContent=Object.keys(stats.mistakes).length}
 displayStats();
-let THREE, OrbitControls, GLTFLoader, MeshoptDecoder, scene, camera, renderer, controls, model, modelBounds, raycaster, pointer, selected=null, isolated=null, mode='explore', entries=[], visible=[], hiddenParts=new Set(), byId=new Map(), ready=false, q=null, framePending=false, activeView='front', loadingIndex=0, peelMode=false;
+let THREE, OrbitControls, GLTFLoader, MeshoptDecoder, scene, camera, renderer, controls, model, modelBounds, raycaster, pointer, selected=null, isolated=null, mode='explore', entries=[], visible=[], hiddenParts=new Set(), byId=new Map(), ready=false, q=null, framePending=false, activeView='front', loadingIndex=0, peelMode=false, navigationMode='rotate', usingSoftware=false;
 const layerSet=()=>new Set($$('.layer').filter(el=>el.checked).map(el=>el.value));
 const regionValue=()=>$('#region').value;
 const eligible=()=>{const layers=layerSet(),region=regionValue();return entries.filter(e=>layers.has(e.layer)&&regionMatches(e,region))};
-function setBusy(on){for(const i of $$('button[data-mode], .layer, #region, #skeleton-preset, #muscle-preset, #start, #retry, #level, #length, #search, [data-view], #zoom-in, #zoom-out, #reset-camera, #restore, #recenter')) i.disabled=on}
+function setBusy(on){for(const i of $$('button[data-mode], .layer, #region, #skeleton-preset, #muscle-preset, #start, #retry, #level, #length, #search, [data-view], #zoom-in, #zoom-out, #reset-camera, #restore, #recenter, [data-navigation], #expand-view')) i.disabled=on}
 setBusy(true);
 async function init(){
+ let step='modules';
  try{
-  [THREE,{OrbitControls},{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
-  scene=new THREE.Scene();
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;
+  [THREE,{OrbitControls},{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('./three.module.js'),import('./OrbitControls.js'),import('./GLTFLoader.js'),import('./meshopt_decoder.module.js')]);
+  step='graphics';scene=new THREE.Scene();
+  const mobile=matchMedia('(pointer:coarse)').matches;
+  const forceLight=new URLSearchParams(location.search).get('rendu')==='leger';
+  if(forceLight){renderer=new SoftwareRenderer(THREE);usingSoftware=true}
+  else try{renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:true,powerPreference:'default',failIfMajorPerformanceCaveat:false})}
+  catch(firstError){
+   try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false})}
+   catch(secondError){console.info('MedAtlas : mode graphique logiciel.',secondError);renderer=new SoftwareRenderer(THREE);usingSoftware=true}
+  }
+  if(usingSoftware){$('#render-mode').textContent='3D allégée · sans WebGL'}
+  $('#switch-renderer').href=usingSoftware?'atlas3d.html'+location.hash:'atlas3d.html?rendu=leger'+location.hash;
+  $('#switch-renderer').textContent=usingSoftware?'Essayer le rendu haute définition':'Ouvrir le rendu allégé';
+  renderer.setClearColor(0,0);renderer.setPixelRatio(usingSoftware?1:Math.min(window.devicePixelRatio||1,mobile?1.35:1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   $('#stage').append(renderer.domElement);
   camera=new THREE.PerspectiveCamera(36,1,.005,100);camera.position.set(0,1.1,3.8);
   scene.add(new THREE.HemisphereLight(0xfffaf3,0x9397ab,2.1));let key=new THREE.DirectionalLight(0xfff6e8,2.08);key.position.set(3,5,4);scene.add(key);let fill=new THREE.DirectionalLight(0xdce9ff,1.05);fill.position.set(-4,1,-3);scene.add(fill);
-  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.15;controls.minDistance=.015;controls.maxDistance=15;controls.enablePan=true;
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=!usingSoftware;controls.dampingFactor=.15;controls.minDistance=.015;controls.maxDistance=15;controls.enablePan=true;controls.enableRotate=true;controls.enableZoom=true;controls.rotateSpeed=.85;controls.zoomSpeed=1;controls.panSpeed=1;controls.screenSpacePanning=true;
+  setNavigationMode(navigationMode);
+  renderer.domElement.style.touchAction='none';
+  renderer.domElement.setAttribute('aria-label','Modèle anatomique 3D. Glisse avec un doigt pour pivoter ou déplacer, pince avec deux doigts pour zoomer.');
   raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
   controls.addEventListener('change',requestRender);
-  let loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+  step='model';let loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
   let gltf=null, lastError;
   for(let url of MODEL_URLS){
    try{$('#load-message').textContent=loadingIndex++===0?'Téléchargement du modèle libre (environ 6 Mo)…':'Tentative avec une autre source du même modèle…';gltf=await loader.loadAsync(url,e=>{if(e.total>0)$('#load-progress').style.width=Math.min(100,e.loaded/e.total*100)+'%'});break}catch(e){lastError=e;}
   }
   if(!gltf)throw lastError||new Error('Modèle absent');
-  model=gltf.scene;scene.add(model);scene.updateMatrixWorld(true);modelBounds=new THREE.Box3().setFromObject(model);
+  step='geometry';model=gltf.scene;scene.add(model);scene.updateMatrixWorld(true);modelBounds=new THREE.Box3().setFromObject(model);
   model.traverse(o=>{
    if(!o.isMesh)return;
    let meta=o.userData?.name&&o.userData?.layer?o.userData:o.parent?.userData;if(!meta?.name||!meta?.layer)return;
@@ -48,12 +64,13 @@ async function init(){
   ready=true;$('#loading').classList.add('hidden');setBusy(false);
   new ResizeObserver(resize).observe($('#stage'));resize();
   bindPointer();updateVisibility(true);renderLists();updateSelection();if(["#find","#identify","#type"].includes(location.hash))newMode(location.hash.slice(1));
-  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fatal('Le moteur graphique a été interrompu. Réessaie ou passe à l’atlas 2D.')});
- }catch(e){console.error('MedAtlas 3D:',e);fatal('Le modèle 3D ne peut pas être affiché sur ce navigateur. Vérifie la connexion et l’activation de WebGL.')}
+  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!usingSoftware)useLightMode();else fatal('Le moteur graphique a été interrompu. Réessaie ou passe à l’atlas 2D.','render')});
+ }catch(e){console.error('MedAtlas 3D ('+step+'):',e);const messages={modules:'Les fichiers du moteur 3D n’ont pas pu être chargés. Vérifie que tous les fichiers V2.1 sont dans GitHub.',graphics:'Le navigateur n’a pas pu initialiser le moteur graphique. Essaie d’ouvrir MedAtlas directement dans Safari.',model:'Le fichier anatomique n’a pas pu être téléchargé ou décodé. Vérifie la connexion et la présence du fichier ecorche.meshopt.glb.',geometry:'Le modèle anatomique est incomplet ou incompatible.'};fatal(messages[step]||'Le modèle est indisponible.',step)}
 }
-function fatal(message){setBusy(true);let l=$('#loading');l.classList.remove('hidden');l.innerHTML='<h3>Atlas 3D indisponible</h3><p>'+esc(message)+'</p><button class="btn" id="retryLoad">Réessayer</button><a href="index.html#atlas" class="btn secondary">Ouvrir l’atlas 2D</a><p class="small">Le reste de MedAtlas reste accessible.</p>';$('#retryLoad').onclick=()=>location.reload()}
+function useLightMode(){const url=new URL(location.href);url.searchParams.set('rendu','leger');location.replace(url.href)}
+function fatal(message,step='graphics'){setExpanded(false);ready=false;setBusy(true);let l=$('#loading');l.classList.remove('hidden');l.innerHTML='<h3>Atlas 3D indisponible</h3><p>'+esc(message)+'</p><p class="small">Code : '+esc(step)+'</p><button class="btn" id="retryLoad">Réessayer</button><a href="index.html#atlas" class="btn secondary">Ouvrir l’atlas 2D</a><p class="small">Le reste de MedAtlas reste accessible.</p>';$('#retryLoad').onclick=()=>location.reload()}
 function resize(){if(!renderer||!camera)return;let r=$('#stage').getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();requestRender()}
-function requestRender(){if(!ready||framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;controls.update();renderer.render(scene,camera)})}
+function requestRender(){if(!ready||framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;if(!ready)return;try{controls.update();renderer.render(scene,camera)}catch(e){console.error('MedAtlas render:',e);if(!usingSoftware)useLightMode();else fatal('Le rendu allégé a rencontré une erreur. Réessaie ou utilise l’atlas 2D.','render')}})}
 function renderColor(e,t){
  if(e.highlightMaterial){e.highlightMaterial.dispose();e.highlightMaterial=null;}
  e.mesh.material=e.materials;
@@ -99,18 +116,42 @@ function fitBox(box,view=activeView){
 }
 function cameraView(view){activeView=view;$$('[data-view]').forEach(x=>x.classList.toggle('view-active',x.dataset.view===view));if(visible.length)fitBox(visibleBounds(),view)}
 function zoom(f){const delta=camera.position.clone().sub(controls.target).multiplyScalar(f);if(delta.length()<controls.minDistance||delta.length()>controls.maxDistance)return;camera.position.copy(controls.target).add(delta);controls.update();requestRender()}
+function setNavigationMode(next){
+ navigationMode=next==='pan'?'pan':'rotate';
+ if(controls){
+  // Explicit mappings, rather than relying on library defaults.
+  controls.touches.ONE=navigationMode==='pan'?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;
+  controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
+  controls.mouseButtons.LEFT=navigationMode==='pan'?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;
+ }
+ $$('[data-navigation]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.navigation===navigationMode)));
+ $('#gesture-hint').textContent=navigationMode==='pan'
+  ?'1 doigt : déplacer · 2 doigts : pincer pour zoomer'
+  :'1 doigt : pivoter · 2 doigts : déplacer ou pincer pour zoomer';
+}
 function bindPointer(){
- let p0=null,touches=new Set();
- const canvas=renderer.domElement;
- canvas.addEventListener('pointerdown',e=>{touches.add(e.pointerId);p0=touches.size===1?{x:e.clientX,y:e.clientY,id:e.pointerId}:null});
- canvas.addEventListener('pointercancel',e=>{touches.delete(e.pointerId);p0=null});
+ const tap=new TapGesture(8),canvas=renderer.domElement;
+ canvas.addEventListener('pointerdown',e=>tap.down(e));
+ canvas.addEventListener('pointermove',e=>tap.move(e));
+ canvas.addEventListener('pointercancel',e=>tap.cancel(e));
+ canvas.addEventListener('lostpointercapture',e=>tap.cancel(e));
+ window.addEventListener('blur',()=>tap.reset());
  canvas.addEventListener('pointerup',e=>{
-  let single=touches.size===1;touches.delete(e.pointerId);
-  if(!single||!p0||p0.id!==e.pointerId||Math.hypot(e.clientX-p0.x,e.clientY-p0.y)>8){p0=null;return}p0=null;
-  let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);
+  if(!tap.up(e)||!ready)return;
+  let r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
+  pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);
   const hits=raycaster.intersectObjects(visible.map(e=>e.mesh),false);const ePart=hits.length?byId.get(hits[0].object.userData.medatlasId):null;
   if(!ePart)return;if(mode==='explore')selectPart(ePart,false);else if(q&&!q.done&&!q.feedback&&peelMode){hiddenParts.add(ePart.id);refreshQuizView(false)}else if(mode==='find'&&q&&!q.feedback&&!q.done)answer(ePart)
  });
+}
+function setExpanded(on){
+ const viewer=$('.viewer3'),button=$('#expand-view');
+ viewer.classList.toggle('expanded',on);
+ document.body.classList.toggle('atlas-expanded',on);
+ button.setAttribute('aria-pressed',String(on));
+ button.textContent=on?'Réduire':'Plein écran';
+ if(on)button.focus({preventScroll:true});
+ requestAnimationFrame(resize);
 }
 function renderLists(){
  if(!ready)return;const term=normalize($('#search').value),filtered=eligible().filter(e=>!term||normalize(e.label+' '+e.original+' '+e.family).includes(term));
@@ -129,10 +170,10 @@ function updateSelection(){
 }
 function resetExplore(){q=null;selected=null;isolated=null;hiddenParts.clear();renderLists();updateSelection();updateVisibility(true)}
 function newMode(nextMode){
- if(!ready)return;mode=nextMode;$$('[data-mode]').forEach(e=>e.classList.toggle('active',e.dataset.mode===mode));$('.atlas3-layout').classList.toggle('in-quiz',mode!=='explore');
+ if(!ready)return;setExpanded(false);mode=nextMode;$$('[data-mode]').forEach(e=>e.classList.toggle('active',e.dataset.mode===mode));$('.atlas3-layout').classList.toggle('in-quiz',mode!=='explore');
  $('#quiz-panel').classList.toggle('hidden',mode==='explore');
  $('.filter-quiz').classList.toggle('hidden',mode==='explore');$('.filter-explore').classList.toggle('hidden',mode!=='explore');
- selected=null;isolated=null;hiddenParts.clear();peelMode=false;q=null;renderLists();updateSelection();updateVisibility(true);updateQuizTools();
+ selected=null;isolated=null;hiddenParts.clear();peelMode=false;q=null;$('#expanded-prompt').textContent='';renderLists();updateSelection();updateVisibility(true);updateQuizTools();
  if(mode!=='explore')renderQuiz();
 }
 function quizPool(onlyMistakes=false){
@@ -140,7 +181,7 @@ function quizPool(onlyMistakes=false){
  const unique=new Map();for(let e of mix(arr)){const k=quizKey(e,level);if(!unique.has(k))unique.set(k,e)}return mix([...unique.values()])
 }
 function startQuiz(onlyMistakes=false){
- if(!ready)return;selected=null;hiddenParts.clear();isolated=null;
+ if(!ready)return;setExpanded(false);selected=null;hiddenParts.clear();isolated=null;
  let level=$('#level').value,queue=quizPool(onlyMistakes),len=$('#length').value;queue=len==='all'?queue:queue.slice(0,Number(len));
  if(!queue.length){q=null;renderQuiz(onlyMistakes?'Aucune erreur à revoir dans ces filtres.':'Choisis des os ou des muscles dont le nom français est disponible.');updateVisibility(true);return}
  q={level,queue,index:0,right:0,feedback:null,hint:false,done:false,options:[]};setupQuestion();
@@ -171,6 +212,8 @@ function answer(chosen,text=null,skip=false){
 }
 function nextQuestion(){if(!q||!q.feedback)return;q.index++;if(q.index>=q.queue.length){q.done=true;highlight();updateVisibility(true);updateQuizTools();renderQuiz();return}setupQuestion()}
 function renderQuiz(message=''){
+ const c0=current();
+ $('#expanded-prompt').textContent=mode==='find'&&c0&&!q.done?(q.feedback?'Réponse enregistrée · Réduis le modèle pour continuer.':'Localise : '+quizName(c0,q.level)):mode!=='explore'?'Réduis le modèle pour accéder aux réponses.':'';
  let el=$('#quiz-content');
  if(!q){updateQuizTools();el.innerHTML='<span class="badge">Entraînement</span><h2>Prêt à commencer ?</h2><p>'+esc(message||'Sélectionne la région, les systèmes et le niveau, puis démarre une session.')+'</p><p class="small">Les repères généraux regroupent les os d’une même famille. Le niveau individuel distingue notamment la gauche de la droite.</p>';return;}
  if(q.done){el.innerHTML='<span class="badge green">Session terminée</span><h2>'+q.right+' / '+q.queue.length+'</h2><p>'+Math.round(q.right/q.queue.length*100)+' % de réussite</p><div class="bar" style="margin:15px 0"><span style="width:'+(q.right/q.queue.length*100)+'%"></span></div><button class="btn full" data-quiz="restart">Nouvelle session</button><button class="btn secondary full" style="margin-top:8px" data-quiz="mistakes">Revoir mes erreurs</button>';return}
@@ -203,6 +246,9 @@ $('#region').addEventListener('change',filtersChanged);$('#level').addEventListe
 $('#skeleton-preset').onclick=()=>{$$('.layer').forEach(c=>c.checked=c.value==='bone');filtersChanged()};
 $('#muscle-preset').onclick=()=>{$$('.layer').forEach(c=>c.checked=c.value.includes('muscle'));filtersChanged()};
 $('#search').addEventListener('input',renderLists);$('#part-list').addEventListener('click',e=>{let t=e.target.closest('[data-part]');if(t)selectPart(byId.get(t.dataset.part),true)});
+$$('[data-navigation]').forEach(b=>b.onclick=()=>setNavigationMode(b.dataset.navigation));
+$('#expand-view').onclick=()=>setExpanded(!$('.viewer3').classList.contains('expanded'));
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.viewer3').classList.contains('expanded'))setExpanded(false)});
 $$('[data-view]').forEach(b=>b.onclick=()=>{if(ready)cameraView(b.dataset.view)});
 $('#zoom-in').onclick=()=>ready&&zoom(.8);$('#zoom-out').onclick=()=>ready&&zoom(1.25);
 $('#reset-camera').onclick=$('#recenter').onclick=()=>ready&&visible.length&&fitBox(visibleBounds(),activeView);
