@@ -1,132 +1,85 @@
-MedAtlas — Version 2.4 : Bibliothèque francophone générale du PASS
-===============================================================
+MedAtlas — Version 3.0 | Atlas anatomique multi-systèmes et PASS
+================================================================
 
-MISE EN LIGNE
-Décompresser l'archive et charger TOUT son contenu à la racine du dépôt
-GitHub lilou2404/MedAtlas, en remplaçant les fichiers portant les mêmes noms.
-Ne pas charger l'archive principale telle quelle. Le fichier ecorche.meshopt.glb
-doit être à côté de index.html ; les modules JavaScript sont aussi à la racine.
-Après le déploiement GitHub Pages, actualiser la page et ouvrir Atlas 3D.
-https://lilou2404.github.io/MedAtlas/atlas3d.html
+INSTALLATION SUR GITHUB PAGES (gratuite)
+1. Décompresser l'archive MedAtlas-V3.0.zip sur ton appareil.
+2. Ouvrir le dépôt lilou2404/MedAtlas, branche publiée par GitHub Pages.
+3. Add file > Upload files : téléverser le CONTENU décompressé, en conservant
+   la structure de dossiers ; remplacer les anciens fichiers du même nom.
+   IMPORTANT : index.html et atlas-complet.html doivent rester à la racine.
+   Conserver les dossiers anatomy/ et imagerie/ (et imagerie/serie-cerveau/).
+   Ne pas téléverser uniquement l'archive ZIP : GitHub Pages ne la décompresse pas.
+   Chaque fichier est inférieur à 25 Mo et peut être envoyé via le navigateur.
+   Si l'appareil ne permet pas la sélection de dossiers, utiliser la version
+   web de GitHub sur ordinateur pour faire glisser les fichiers et dossiers.
+4. Commit changes. Attendre la publication GitHub Pages, puis actualiser.
+5. Ouvrir https://lilou2404.github.io/MedAtlas/
+   L'entrée principale « Atlas anatomique 3D » ouvre :
+   https://lilou2404.github.io/MedAtlas/atlas-complet.html
+   Pour forcer le rendu allégé : atlas-complet.html?rendu=leger
+   L'ancien atlas reste à atlas3d.html, avec un lien vers le nouvel atlas.
 
-NOUVEAUTÉS
-- Un doigt : faire pivoter le modèle ; bouton Déplacer : translation à un doigt.
-- Deux doigts : pincer/écarter pour zoomer, glisser ensemble pour déplacer.
-- Toucher brièvement une structure : sélectionner ou répondre à un quiz.
-- Les mouvements et gestes à plusieurs doigts ne comptent pas comme des réponses.
-- Bouton Plein écran : agrandissement dans la page, y compris iPhone/iPad.
-- Le modèle GLB d'origine (6 004 016 octets) et le moteur Three.js sont inclus
-  localement. Pas de dépendance à un CDN ; pas de compte ni d'API payante.
-- Le moteur tente WebGL2 puis, si indisponible, affiche les mêmes structures
-  avec un rendu logiciel 3D allégé, utilisant des maillages simplifiés.
-- Lien « Ouvrir le rendu allégé » pour forcer le mode sans WebGL :
-  https://lilou2404.github.io/MedAtlas/atlas3d.html?rendu=leger
-- Diagnostic d'erreur plus précis. Modèle et moteur testés localement ; la
-  compatibilité et le confort tactile doivent encore être vérifiés sur un vrai
-  iPhone/iPad.
+NOUVEL ATLAS
+- 30 fichiers GLB locaux, avec 986 occurrences de maillages décodées et
+  356 identifiants anatomiques distincts (incluant des groupes).
+  Ces chiffres incluent les versions régionales détaillées et les deux corps ;
+  ils ne correspondent pas au nombre de structures humaines indépendantes.
+- Modèle masculin : squelette, muscles, articulations et ligaments, cerveau,
+  nerfs et organes des sens, cœur et vaisseaux, organes digestifs, respiratoires,
+  urinaires, endocriniens et reproducteurs, organes lymphoïdes, peau.
+- Modèle féminin partiel : 6 couches. Il manque notamment le squelette
+  de la tête et des bras, les couches musculaire et lymphoïde séparées.
+- 16 fichiers de détail régional : tête, cou, thorax, abdomen, pelvis, dos,
+  membres supérieurs et inférieurs, pour nerfs et vaisseaux masculins.
+- Couches indépendantes et filtres : artères, veines, cœur, vaisseaux mixtes ;
+  appareils digestif, respiratoire, urinaire, endocrinien et reproducteur.
+- Toucher le modèle pour sélectionner ; un doigt pour tourner ; deux doigts
+  pour zoomer/déplacer. Orientation face/dos/gauche/droite, recentrage, plein
+  écran dans la page, recherche, isolement, masque et transparence (WebGL).
+- Quiz « cherche et trouve » et QCM d'identification par système, sur des noms
+  usuels sélectionnés. Résultats enregistrés dans le navigateur, sans compte.
+- Coupes virtuelles sagittales, frontales et axiales (WebGL uniquement).
+  Ce sont des sections géométriques du modèle, PAS des scans médicaux.
+- Imagerie : sept images médicales libres (cerveau, thorax, abdomen, genou),
+  quiz des plans et dix images d'une série cérébrale axiale navigable.
+  Les coupes intermédiaires ne sont pas incluses. Images distinctes des modèles.
+- Rendu WebGL si disponible ; rendu Canvas logiciel allégé si indisponible.
+  Sur iPhone/iPad, le rendu allégé permet d'explorer les modèles mais réduit
+  les détails, ne prend pas en charge les coupes et la transparence.
+- Tous les modèles et images sont locaux. Aucun CDN, abonnement, serveur
+  payant ou authentification requis. Chargement à la demande des systèmes.
 
-Les clés de stockage local de la V1 et de la V2 sont conservées.
+COURS / PASS
+- Le sélecteur Programme AMU a été retiré, même si l'ancien choix était
+  enregistré. Navigation uniquement par les 13 matières auparavant retenues
+  pour AMU, sous des intitulés généraux, sans numérotation nationale imposée.
+- Les 136 ressources françaises restent inchangées. Le site conserve les
+  liens universitaires, anciens exercices, fiches, flashcards, QCM et planning.
+- Les références AMU demeurent uniquement dans les sources, pour traçabilité.
+  Le contenu ne couvre pas forcément l'intégralité des programmes locaux.
+- Les options de personnalisation, thèmes et progression locale sont conservées.
 
-MODELE ET LICENCES
-Écorché, CC BY-SA 4.0, commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d.
-634 maillages indépendants, 198 osseux, 362 musculaires, autres tissus.
-Géométrie non modifiée dans le fichier. En rendu allégé, simplification
-temporaire pour le dessin à l'écran. Voir ATTRIBUTION-3D.txt et les licences.
-Le fichier glb est inclus dans la distribution complète et non dans
-medatlas-source.zip ; source originale :
-https://github.com/Charleeh/ecorche/blob/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb
+VALIDATION ET LIMITES
+- 30/30 GLB décodés avec Three.js et MeshoptDecoder. Tous les identifiants
+  anatomiques ont un intitulé français ; les maillages et leurs regroupements
+  ont été conservés.
+- Tests automatisés : catalogue général, thème, personnalisation, routes,
+  chargement des couches, recherche, sélection, masque, détail régional,
+  modèle féminin, quiz, galerie et rendu logiciel sur canvas.
+- Le navigateur Safari/iOS, le rendu WebGL réel et le déploiement GitHub Pages
+  doivent encore être testés sur les appareils de l'utilisateur.
+- Terminologie et exercices éditoriaux ; une relecture anatomique complète
+  par un enseignant reste nécessaire. Pas de garantie d'exhaustivité, pas de
+  simulation microscopique, pas de totalité des capillaires, fibres ou branches.
+- Usage pédagogique uniquement, pas de diagnostic ni de décision clinique.
 
-Projet pédagogique indépendant, modèle adulte masculin non exhaustif.
-Les traductions et exercices nécessitent une relecture scientifique.
+LICENCES
+Les maillages Marrow sont distribués sous CC BY-SA 4.0 et proviennent de
+Z-Anatomy, BodyParts3D et du HuBMAP Human Reference Atlas pour le corps féminin.
+Voir anatomy/ATTRIBUTION.txt et anatomy/manifest-download.json.
+Les images CC0 et CC BY-SA 4.0 : imagerie/ATTRIBUTION.txt.
+L'Atlas Écorché antérieur : ATTRIBUTION-3D.txt.
+Three.js, Meshopt : licences MIT jointes.
 
-V2.2 — PERSONNALISATION ET NOMENCLATURE
-Depuis Paramètres > Modules affichés, activer/désactiver les cours, atlas 2D,
-atlas 3D, QCM, flashcards, planning, carnet d'erreurs et statistiques.
-Les réglages sont conservés dans le navigateur, et les progrès ne sont pas
-effacés. Accueil, Sources et Paramètres restent accessibles.
-
-Contrôle terminologique du 27/12/2026 : 472 maillages ont un nom français
-recoupé, dont les 198 osseux ; 467 maillages sont admissibles aux quiz, car
-les structures fibreuses et tendineuses confirmées en sont exclues.
-162 maillages restent à confirmer et ne sont pas utilisés dans les quiz.
-Les dénominations sont recoupées avec les listes TAH français/anglais, par
-leurs identifiants de nomenclature ; les noms usuels et certains synonymes
-du carpe ont été comparés au dictionnaire de l'Académie nationale de médecine.
-Références détaillées dans Sources & validation et sur chaque fiche de
-structure confirmée. TAH, travaux en cours, Université de Fribourg,
-CC BY-SA 4.0 : https://ifaa.unifr.ch/Public/TNAEntryPage/
-FIPAT, Terminologia Anatomica, 2e édition (standard latin/anglais) :
-https://fipat.library.dal.ca/TA2/
-Académie nationale de médecine :
-https://www.academie-medecine.fr/le-dictionnaire/
-Il s'agit d'une vérification des noms, pas d'une validation indépendante
-de la forme, de la position ou de la latéralité des maillages ni des exercices.
-
-
-V2.3 — BIBLIOTHÈQUE DE RESSOURCES
-13 programmes PDF officiels d'Aix-Marseille Université 2026–2027 et accès
-aux huit mineures. 84 rubriques thématiques, 77 ressources externes
-distinctes, dont deux jeux de flashcards en PDF (Toulouse et Brest).
-Les supports externes sont classés avec l'auteur, la langue, le type,
-le lien original et les limites de la ressource. Plusieurs ressources
-sont en anglais, d'autres sont des catalogues ou des supports d'un autre
-niveau. Ce n'est pas une collection complète de cours officiels PASS AMU.
-Les liens publics peuvent changer ; certains MOOC requièrent un compte.
-Les documents AMETICE et les polycopiés du tutorat ne sont pas recopiés.
-Aucune des données de cours, cartes et QCM existantes n'a été modifiée.
-Les anciens contenus originaux restent explicitement en version pilote.
-
-Toute personne disposant d'un support qu'elle a le droit d'utiliser peut
-coller son texte original dans la page UE, avec auteur et source.
-Le texte brut et ses retours à la ligne sont préservés (les schémas, PDF,
-images, tableaux complexes et mise en forme d'origine ne sont pas importés).
-L'import de cartes TSV accepte question et réponse séparées par une
-tabulation, une carte par ligne, et conserve les champs en texte brut.
-Les imports sont limités à 150 000 caractères par fiche et 500 cartes
-par ajout. Ils ne sont jamais publiés sur GitHub : ils restent dans
-le navigateur et sont inclus dans la sauvegarde locale de l'utilisateur.
-N'importer et ne partager que les ressources dont on dispose des droits.
-Le catalogue de l'année suivante sera complété après publication AMU.
-
-
-V2.4 — BIBLIOTHÈQUE FRANCOPHONE POUR LE PASS EN FRANCE
-Le catalogue comprend 136 références francophones, 103 rubriques et 78
-lecteurs de documents originaux (si autorisés par les hébergeurs).
-Le mode par défaut classe les ressources par matière (13 disciplines), sans
-imposer les numéros d'UE de Marseille. Le bouton « Programme AMU » garde
-les 13 programmes officiels d'Aix-Marseille et les mineures. Des liens vers
-les informations de plusieurs facultés françaises sont proposés.
-Les enseignements, niveaux et modalités d'évaluation varient d'une
-université à l'autre ; le catalogue ne constitue pas un programme national
-officiel ni un cours exhaustif.
-
-Toutes les nouvelles ressources du catalogue sont francophones.
-Les leçons de langue anglaise sont expliquées en français (exemples en
-anglais). Les références anglophones historiques des anciens exercices
-sont conservées pour attribution dans la page Sources, hors catalogue ;
-des références françaises de comparaison sont désormais proposées.
-
-Manuels et cours prioritaires :
-- Pierre Bonnet, Anatomie humaine, Université de Liège / Presses
-  universitaires de Liège, 2025, licence CC BY-NC 4.0 sauf indication
-  contraire. https://e-publish.uliege.be/anatomie/
-- Francis Canon, Physiologie des systèmes intégrés, Unisciel.
-  Les documents affichent une licence CC BY-NC-ND : aucune adaptation.
-- Unisciel, Biologie cellulaire, onze chapitres et autoévaluations.
-- Université de Nice Sophia Antipolis / Unisciel, Structure des biomolécules.
-- Université Lyon 1, diaporama d'odontogenèse FGSO2 2022–2023 en complément.
-
-Le lecteur montre les documents originaux depuis leurs sites, lorsque
-ces sites autorisent l'affichage intégré. Le bouton « Ouvrir la ressource
-originale » reste utilisable sinon. Les PDF et EPUB du manuel de Liège
-sont accessibles via la page officielle de téléchargement. Les documents
-tiers ne sont pas redistribués dans l'archive, ni réécrits. L'accès aux
-supports externes requiert une connexion internet. Les contenus tiers
-n'ont pas fait l'objet d'une validation indépendante par des enseignants
-de chaque faculté. Les anciennes fiches et cartes MedAtlas sont signalées
-comme pilotes ; les imports personnels et les données de révision sont
-conservés. Certaines ressources (ex. MOOC) peuvent demander l'inscription.
-
-Douze livrets publics de révision du Tutorat rennais (PASS ou LAS,
-2025–2026) sont proposés dans les matières correspondantes. Le document
-original reste sur le site du tutorat et n'est pas republié.
+medatlas-source.zip contient le code et les notices sans les fichiers binaires
+GLB/images : l'archive principale est nécessaire pour déployer le site complet.

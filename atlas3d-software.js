@@ -17,7 +17,7 @@ export function simplifyMesh(THREE, mesh, fraction = .075) {
   }
   const span=max.clone().sub(min), triangles=count/3;
   const target=Math.max(24,Math.ceil(triangles*fraction));
-  let resolution=Math.max(3,Math.min(48,Math.round(Math.sqrt(target/3))+2));
+  let resolution=Math.max(3,Math.min(fraction>.1?72:48,Math.round(Math.sqrt(target/3))+2));
   function cluster(r){
     const map=new Map(), keys=new Uint32Array(pos.count), bins=[];
     for(let i=0;i<pos.count;i++){
@@ -82,7 +82,7 @@ export class SoftwareRenderer{
     scene.traverseVisible(mesh=>{
       if(!mesh.isMesh||!mesh.geometry?.attributes.position)return;
       let d=this.meshes.get(mesh);
-      if(!d){d=simplifyMesh(T,mesh);this.meshes.set(mesh,d);}
+      if(!d){const layer=mesh.userData?.entry?.layer;const frac=(layer==='nervous'||layer==='vascular')?.19:.075;d=simplifyMesh(T,mesh,frac);this.meshes.set(mesh,d);}
       const {p,faces,normals,projected:s}=d;
       for(let i=0;i<p.length;i+=3){
         const x=p[i],y=p[i+1],z=p[i+2], cw=m[3]*x+m[7]*y+m[11]*z+m[15];
