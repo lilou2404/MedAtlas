@@ -1,0 +1,22 @@
+Écorché (https://github.com/Charleeh/ecorche), CC BY-SA 4.0.
+Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0,
+and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
+
+Exact model: ecorche.meshopt.glb, commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d.
+https://github.com/Charleeh/ecorche/blob/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Full upstream attribution and transformations:
+https://github.com/Charleeh/ecorche/blob/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/ATTRIBUTION.md
+https://github.com/Charleeh/ecorche/blob/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/LICENSE.md
+
+MedAtlas uses the geometry unchanged; the French labels, exercise logic,
+selection colours and original interface are MedAtlas adaptations at runtime.
+
+BodyParts3D: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Z-Anatomy: https://www.z-anatomy.com/
+Reference: Mitsuhashi et al. BodyParts3D: 3D structure database for anatomical
+concepts, Nucleic Acids Research 37:D782–D785 (2009), doi:10.1093/nar/gkn613.
+
+Three.js 0.186.1 (MIT): https://github.com/mrdoob/three.js
+Meshoptimizer / Meshopt decoder (MIT): https://github.com/zeux/meshoptimizer
