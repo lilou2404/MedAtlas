@@ -35,3 +35,11 @@
 .verbatim-course{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:var(--ink);margin:20px 0}.verbatim-flash{white-space:pre-wrap;overflow-wrap:anywhere}
 .import-panel textarea{resize:vertical;min-height:130px}summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:620px){.course-program{gap:10px}.course-program>.iconbox{width:34px;height:34px}.course-group>summary{padding:13px 12px;gap:9px}.group-no{width:30px;height:30px}.group-resources{padding:0 12px 12px}.resource-row{flex-direction:column;align-items:flex-start;gap:10px}.resource-main{width:100%}.resource-actions{width:100%}.resource-actions>.btn{min-height:40px}.course-program .btn{width:auto}.external-reader{height:60vh}}
+
+/* V2.4 — national francophone library */
+.course-switch{max-width:max-content;margin:0 0 15px;display:flex;flex-wrap:wrap}
+.course-switch>button{padding:10px 15px;line-height:1.35}
+.reference-grid .tile{min-height:145px}.reference-grid .tile h3{margin-top:5px}
+.faculty-list{margin-top:20px}.faculty-list summary{cursor:pointer;font-weight:700;color:var(--ink)}.faculty-list p{margin:12px 0}
+.faculty-list .lineitem{gap:12px;flex-wrap:wrap}.faculty-list .lineitem>div{flex:1;min-width:160px}.faculty-list .lineitem>.btn{flex:none}
+@media(max-width:620px){.course-switch{max-width:100%;width:100%}.course-switch>button{flex:1;white-space:normal}.reference-grid{grid-template-columns:1fr}}

@@ -1,4 +1,4 @@
-MedAtlas — Version 2.3 : Bibliothèque de cours et flashcards
+MedAtlas — Version 2.4 : Bibliothèque francophone générale du PASS
 ===============================================================
 
 MISE EN LIGNE
@@ -87,3 +87,46 @@ par ajout. Ils ne sont jamais publiés sur GitHub : ils restent dans
 le navigateur et sont inclus dans la sauvegarde locale de l'utilisateur.
 N'importer et ne partager que les ressources dont on dispose des droits.
 Le catalogue de l'année suivante sera complété après publication AMU.
+
+
+V2.4 — BIBLIOTHÈQUE FRANCOPHONE POUR LE PASS EN FRANCE
+Le catalogue comprend 136 références francophones, 103 rubriques et 78
+lecteurs de documents originaux (si autorisés par les hébergeurs).
+Le mode par défaut classe les ressources par matière (13 disciplines), sans
+imposer les numéros d'UE de Marseille. Le bouton « Programme AMU » garde
+les 13 programmes officiels d'Aix-Marseille et les mineures. Des liens vers
+les informations de plusieurs facultés françaises sont proposés.
+Les enseignements, niveaux et modalités d'évaluation varient d'une
+université à l'autre ; le catalogue ne constitue pas un programme national
+officiel ni un cours exhaustif.
+
+Toutes les nouvelles ressources du catalogue sont francophones.
+Les leçons de langue anglaise sont expliquées en français (exemples en
+anglais). Les références anglophones historiques des anciens exercices
+sont conservées pour attribution dans la page Sources, hors catalogue ;
+des références françaises de comparaison sont désormais proposées.
+
+Manuels et cours prioritaires :
+- Pierre Bonnet, Anatomie humaine, Université de Liège / Presses
+  universitaires de Liège, 2025, licence CC BY-NC 4.0 sauf indication
+  contraire. https://e-publish.uliege.be/anatomie/
+- Francis Canon, Physiologie des systèmes intégrés, Unisciel.
+  Les documents affichent une licence CC BY-NC-ND : aucune adaptation.
+- Unisciel, Biologie cellulaire, onze chapitres et autoévaluations.
+- Université de Nice Sophia Antipolis / Unisciel, Structure des biomolécules.
+- Université Lyon 1, diaporama d'odontogenèse FGSO2 2022–2023 en complément.
+
+Le lecteur montre les documents originaux depuis leurs sites, lorsque
+ces sites autorisent l'affichage intégré. Le bouton « Ouvrir la ressource
+originale » reste utilisable sinon. Les PDF et EPUB du manuel de Liège
+sont accessibles via la page officielle de téléchargement. Les documents
+tiers ne sont pas redistribués dans l'archive, ni réécrits. L'accès aux
+supports externes requiert une connexion internet. Les contenus tiers
+n'ont pas fait l'objet d'une validation indépendante par des enseignants
+de chaque faculté. Les anciennes fiches et cartes MedAtlas sont signalées
+comme pilotes ; les imports personnels et les données de révision sont
+conservés. Certaines ressources (ex. MOOC) peuvent demander l'inscription.
+
+Douze livrets publics de révision du Tutorat rennais (PASS ou LAS,
+2025–2026) sont proposés dans les matières correspondantes. Le document
+original reste sur le site du tutorat et n'est pas republié.
