@@ -1,4 +1,4 @@
-MedAtlas — Version 2.2 : Interface personnalisable et nomenclature
+MedAtlas — Version 2.3 : Bibliothèque de cours et flashcards
 ===============================================================
 
 MISE EN LIGNE
@@ -61,3 +61,29 @@ Académie nationale de médecine :
 https://www.academie-medecine.fr/le-dictionnaire/
 Il s'agit d'une vérification des noms, pas d'une validation indépendante
 de la forme, de la position ou de la latéralité des maillages ni des exercices.
+
+
+V2.3 — BIBLIOTHÈQUE DE RESSOURCES
+13 programmes PDF officiels d'Aix-Marseille Université 2026–2027 et accès
+aux huit mineures. 84 rubriques thématiques, 77 ressources externes
+distinctes, dont deux jeux de flashcards en PDF (Toulouse et Brest).
+Les supports externes sont classés avec l'auteur, la langue, le type,
+le lien original et les limites de la ressource. Plusieurs ressources
+sont en anglais, d'autres sont des catalogues ou des supports d'un autre
+niveau. Ce n'est pas une collection complète de cours officiels PASS AMU.
+Les liens publics peuvent changer ; certains MOOC requièrent un compte.
+Les documents AMETICE et les polycopiés du tutorat ne sont pas recopiés.
+Aucune des données de cours, cartes et QCM existantes n'a été modifiée.
+Les anciens contenus originaux restent explicitement en version pilote.
+
+Toute personne disposant d'un support qu'elle a le droit d'utiliser peut
+coller son texte original dans la page UE, avec auteur et source.
+Le texte brut et ses retours à la ligne sont préservés (les schémas, PDF,
+images, tableaux complexes et mise en forme d'origine ne sont pas importés).
+L'import de cartes TSV accepte question et réponse séparées par une
+tabulation, une carte par ligne, et conserve les champs en texte brut.
+Les imports sont limités à 150 000 caractères par fiche et 500 cartes
+par ajout. Ils ne sont jamais publiés sur GitHub : ils restent dans
+le navigateur et sont inclus dans la sauvegarde locale de l'utilisateur.
+N'importer et ne partager que les ressources dont on dispose des droits.
+Le catalogue de l'année suivante sera complété après publication AMU.
