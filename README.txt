@@ -2,16 +2,15 @@ MedAtlas — Version 3.0 | Atlas anatomique multi-systèmes et PASS
 ================================================================
 
 INSTALLATION SUR GITHUB PAGES (gratuite)
-1. Décompresser l'archive MedAtlas-V3.0.zip sur ton appareil.
+1. Décompresser l'archive MedAtlas-V3.0.1-sans-dossiers.zip sur ton appareil.
 2. Ouvrir le dépôt lilou2404/MedAtlas, branche publiée par GitHub Pages.
-3. Add file > Upload files : téléverser le CONTENU décompressé, en conservant
-   la structure de dossiers ; remplacer les anciens fichiers du même nom.
-   IMPORTANT : index.html et atlas-complet.html doivent rester à la racine.
-   Conserver les dossiers anatomy/ et imagerie/ (et imagerie/serie-cerveau/).
+3. Add file > Upload files : sélectionner TOUS les fichiers décompressés
+   et les importer directement à la racine du dépôt. Remplacer les anciens
+   fichiers du même nom. Aucun sous-dossier à créer ni à importer.
+   IMPORTANT : index.html et atlas-complet.html restent à la racine.
    Ne pas téléverser uniquement l'archive ZIP : GitHub Pages ne la décompresse pas.
    Chaque fichier est inférieur à 25 Mo et peut être envoyé via le navigateur.
-   Si l'appareil ne permet pas la sélection de dossiers, utiliser la version
-   web de GitHub sur ordinateur pour faire glisser les fichiers et dossiers.
+   En cas de sélection limitée, envoyer les fichiers en plusieurs fois.
 4. Commit changes. Attendre la publication GitHub Pages, puis actualiser.
 5. Ouvrir https://lilou2404.github.io/MedAtlas/
    L'entrée principale « Atlas anatomique 3D » ouvre :
@@ -76,8 +75,8 @@ VALIDATION ET LIMITES
 LICENCES
 Les maillages Marrow sont distribués sous CC BY-SA 4.0 et proviennent de
 Z-Anatomy, BodyParts3D et du HuBMAP Human Reference Atlas pour le corps féminin.
-Voir anatomy/ATTRIBUTION.txt et anatomy/manifest-download.json.
-Les images CC0 et CC BY-SA 4.0 : imagerie/ATTRIBUTION.txt.
+Voir anatomy-ATTRIBUTION.txt et anatomy-manifest-download.json.
+Les images CC0 et CC BY-SA 4.0 : imagerie-ATTRIBUTION.txt.
 L'Atlas Écorché antérieur : ATTRIBUTION-3D.txt.
 Three.js, Meshopt : licences MIT jointes.
 

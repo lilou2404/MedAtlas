@@ -1,0 +1,212 @@
+[
+  {
+    "file": "skeletal.lo.b602e2c58d.glb",
+    "size": 1574768,
+    "meshes": 108,
+    "sha256": "b602e2c58dbbb504d39aeccde3a7ac72c1b49e340fc68b67f5065ba42340a6c7",
+    "url": "https://marrow-atlas.netlify.app/assets/models/skeletal.lo.b602e2c58d.glb"
+  },
+  {
+    "file": "nervous.lo.b84fc321b7.glb",
+    "size": 1421112,
+    "meshes": 106,
+    "sha256": "b84fc321b7c4c82f53547cd8a6e35588d554d83de468e742fbefd9538cc467fa",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous.lo.b84fc321b7.glb"
+  },
+  {
+    "file": "skin.lo.617a473af0.glb",
+    "size": 147868,
+    "meshes": 3,
+    "sha256": "617a473af08bf3741c2ef0540890df73152b1bbef33445179d1fa4313bccf76e",
+    "url": "https://marrow-atlas.netlify.app/assets/models/skin.lo.617a473af0.glb"
+  },
+  {
+    "file": "vascular.lo.88057c03a7.glb",
+    "size": 1290976,
+    "meshes": 92,
+    "sha256": "88057c03a79360b0b1d3b2d77b2236cb7d5ddfdc6e35459da2f45c876aa014d9",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular.lo.88057c03a7.glb"
+  },
+  {
+    "file": "lymphoid.lo.f7f0fd392c.glb",
+    "size": 302976,
+    "meshes": 21,
+    "sha256": "f7f0fd392cb80169536284a5698b83f9f0be06ca1b4f87b9a99234df8c5ad17d",
+    "url": "https://marrow-atlas.netlify.app/assets/models/lymphoid.lo.f7f0fd392c.glb"
+  },
+  {
+    "file": "ligaments.lo.cba758cb20.glb",
+    "size": 480176,
+    "meshes": 46,
+    "sha256": "cba758cb207c7b83f7314b087f1805629882083a374596af06304cc1ba111d9e",
+    "url": "https://marrow-atlas.netlify.app/assets/models/ligaments.lo.cba758cb20.glb"
+  },
+  {
+    "file": "organs.lo.b0eea96f94.glb",
+    "size": 860620,
+    "meshes": 38,
+    "sha256": "b0eea96f94842e9ef2f7f282bd33ca084da82e4fbb0886016c1979c0e8eccd8a",
+    "url": "https://marrow-atlas.netlify.app/assets/models/organs.lo.b0eea96f94.glb"
+  },
+  {
+    "file": "muscular.lo.1da11560a8.glb",
+    "size": 2527896,
+    "meshes": 245,
+    "sha256": "1da11560a8d6e77a2452075a3ac6fc86f8ffc23cf33f8599ffeb06698cc7971b",
+    "url": "https://marrow-atlas.netlify.app/assets/models/muscular.lo.1da11560a8.glb"
+  },
+  {
+    "file": "female-skeletal.lo.b86a9274bd.glb",
+    "size": 401928,
+    "meshes": 21,
+    "sha256": "b86a9274bde13c7264df35ee1f1704ddfb7779d3982e1e22d1646644ff515b65",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-skeletal.lo.b86a9274bd.glb"
+  },
+  {
+    "file": "nervous-back.hi.5999c575c2.glb",
+    "size": 387880,
+    "meshes": 5,
+    "sha256": "5999c575c272915aa05a92bd81ff218ac96086d5d2922528ae963cd76079a8d2",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-back.hi.5999c575c2.glb"
+  },
+  {
+    "file": "female-ligaments.lo.8d714ef0bb.glb",
+    "size": 66212,
+    "meshes": 10,
+    "sha256": "8d714ef0bb43f5f8dac9da9f1eeaa65f529bfaa4cc9a047aacb2f19ca19fe375",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-ligaments.lo.8d714ef0bb.glb"
+  },
+  {
+    "file": "female-vascular.lo.7f3c51627d.glb",
+    "size": 374468,
+    "meshes": 28,
+    "sha256": "7f3c51627db14f93e0c79540218f49acdcd87bbe8160a1f9cba8dc3440c5f51a",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-vascular.lo.7f3c51627d.glb"
+  },
+  {
+    "file": "female-organs.lo.b62a625bbd.glb",
+    "size": 477576,
+    "meshes": 32,
+    "sha256": "b62a625bbd0ec9bbfa90ca32a5558c16e03a6c1f31ea7dc11d332002f3c76a87",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-organs.lo.b62a625bbd.glb"
+  },
+  {
+    "file": "female-skin.lo.cba38f13ec.glb",
+    "size": 243004,
+    "meshes": 1,
+    "sha256": "cba38f13ec57bf66f1b76b54803644bad481d784df6c11b164d8a8ed4c406211",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-skin.lo.cba38f13ec.glb"
+  },
+  {
+    "file": "female-nervous.lo.54deb14d3d.glb",
+    "size": 388496,
+    "meshes": 37,
+    "sha256": "54deb14d3d6099f8363f00296dc9ec5ff7519f3a06930a38c01dbb939e170837",
+    "url": "https://marrow-atlas.netlify.app/assets/models/female-nervous.lo.54deb14d3d.glb"
+  },
+  {
+    "file": "nervous-head.hi.ee15daae64.glb",
+    "size": 3357188,
+    "meshes": 58,
+    "sha256": "ee15daae644f416c96d9b206be0140c9859febfcb59ea46c4c2c8bec3639bd72",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-head.hi.ee15daae64.glb"
+  },
+  {
+    "file": "nervous-abdomen.hi.81927503f1.glb",
+    "size": 47576,
+    "meshes": 2,
+    "sha256": "81927503f1e1d109ee4a9dbad71bf909d9cec24cb8744696cea66793bc343303",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-abdomen.hi.81927503f1.glb"
+  },
+  {
+    "file": "nervous-pelvis.hi.b4c46d8d2d.glb",
+    "size": 233940,
+    "meshes": 6,
+    "sha256": "b4c46d8d2da3886ad2ca5e8ade03217f74dea3ac08c32afb2c1495fdd94b65c6",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-pelvis.hi.b4c46d8d2d.glb"
+  },
+  {
+    "file": "nervous-lower-limb.hi.70627ab93b.glb",
+    "size": 519608,
+    "meshes": 11,
+    "sha256": "70627ab93b88dddfab75e72feff2d576a156af52db18a62dbe892796b6ca8a43",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-lower-limb.hi.70627ab93b.glb"
+  },
+  {
+    "file": "nervous-upper-limb.hi.fea98297a7.glb",
+    "size": 563552,
+    "meshes": 10,
+    "sha256": "fea98297a73ac7ec97b5e25afe3c9e73eebc1ec52f199f8611b987f55eff40bf",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-upper-limb.hi.fea98297a7.glb"
+  },
+  {
+    "file": "vascular-back.hi.17a77211d0.glb",
+    "size": 37672,
+    "meshes": 2,
+    "sha256": "17a77211d0fb9099db3c9d297590a358c2b4288a4173731add3a38db10a4a42d",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-back.hi.17a77211d0.glb"
+  },
+  {
+    "file": "vascular-abdomen.hi.28b01abb46.glb",
+    "size": 436972,
+    "meshes": 9,
+    "sha256": "28b01abb469e4da96b0f185fd98617149909ae404211a4f1646913f6554d999d",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-abdomen.hi.28b01abb46.glb"
+  },
+  {
+    "file": "nervous-neck.hi.2462a78dc3.glb",
+    "size": 112912,
+    "meshes": 3,
+    "sha256": "2462a78dc3b8f971ff881213787e0e1b8eeec53615e5a43b16e05b9ba5507575",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-neck.hi.2462a78dc3.glb"
+  },
+  {
+    "file": "nervous-thorax.hi.7ef9658e2a.glb",
+    "size": 1192752,
+    "meshes": 11,
+    "sha256": "7ef9658e2aa1773406af012c02add9c2de6c35fa434634b865e1d89f79e52d33",
+    "url": "https://marrow-atlas.netlify.app/assets/models/nervous-thorax.hi.7ef9658e2a.glb"
+  },
+  {
+    "file": "vascular-upper-limb.hi.0b6db565e7.glb",
+    "size": 523092,
+    "meshes": 16,
+    "sha256": "0b6db565e7ecdbe9a0c60ad2c1594c96b6972068cb098f297a60848552a284eb",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-upper-limb.hi.0b6db565e7.glb"
+  },
+  {
+    "file": "vascular-pelvis.hi.9c82e0c792.glb",
+    "size": 339452,
+    "meshes": 7,
+    "sha256": "9c82e0c7926a7fc5decc15e8e248f3989facdaa2dccd9d614066dcf4bcb7b1e3",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-pelvis.hi.9c82e0c792.glb"
+  },
+  {
+    "file": "vascular-neck.hi.dbe0736497.glb",
+    "size": 84972,
+    "meshes": 7,
+    "sha256": "dbe07364972778e982463f51ed1f4f4e9bff604e1cfe8a10c008186f2b3e14ea",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-neck.hi.dbe0736497.glb"
+  },
+  {
+    "file": "vascular-thorax.hi.7c2bc8f922.glb",
+    "size": 1295988,
+    "meshes": 19,
+    "sha256": "7c2bc8f922d524297ecd92d5edc6e257223bfcb7415b81a5ed05489010aeeba7",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-thorax.hi.7c2bc8f922.glb"
+  },
+  {
+    "file": "vascular-lower-limb.hi.d676adb87c.glb",
+    "size": 709272,
+    "meshes": 17,
+    "sha256": "d676adb87c292b1cfb360d9cf99000f07eade597d09e1f1c5ddca1ca74eea8a6",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-lower-limb.hi.d676adb87c.glb"
+  },
+  {
+    "file": "vascular-head.hi.7a36386d6b.glb",
+    "size": 2061608,
+    "meshes": 15,
+    "sha256": "7a36386d6ba229d2a07d6d0a605c1631f50ea48f4c7a4b5d317e379954ec1caa",
+    "url": "https://marrow-atlas.netlify.app/assets/models/vascular-head.hi.7a36386d6b.glb"
+  }
+]

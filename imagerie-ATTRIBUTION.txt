@@ -1,0 +1,30 @@
+MedAtlas V3.0 — Images médicales réelles (Wikimedia Commons)
+Les fichiers sont reproduits sans modification ; les noms locaux sont adaptés.
+
+imagerie-scanner-axial.png : Mikael Häggström, M.D., CC0 1.0.
+https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_axial_30.png
+imagerie-scanner-sagittal.png : Mikael Häggström, M.D., CC0 1.0.
+https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_sagittal_22.png
+imagerie-scanner-coronal.png : Mikael Häggström, M.D., CC0 1.0.
+https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_coronal_20.png
+imagerie-scanner-abdomen.png : Mikael Häggström, M.D., CC0 1.0.
+https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_202.png
+
+imagerie-irm-axial.png : Sean Novak, CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Brain-T2-axial.png
+imagerie-scanner-thorax.jpg : Ptrump16, CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:CT-Thorax-5.0-B70f-Lungs.jpg
+imagerie-irm-genou.jpg : Ptrump16, CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Knee_MRI_T1_TSE_Sagittal.jpg
+
+Licences : https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+Cette galerie vise à apprendre les modalités et plans de coupe,
+pas à effectuer un diagnostic, ni à représenter les mêmes personnes que
+les modèles 3D de MedAtlas.
+
+Série cérébrale : fichiers imagerie-serie-cerveau-NN.png (NN = 02, 06, 10, 14, 18, 22, 26, 30, 34, 38),
+Mikael Häggström, M.D., CC0. Images axiales sélectionnées, inchangées.
+https://commons.wikimedia.org/wiki/Scrollable_computed_tomography_images_of_a_normal_brain_(case_1)
+Source individuelle : https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_axial_N.png
+(remplacer N par le numéro de chaque image).

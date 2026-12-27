@@ -1,0 +1,57 @@
+MedAtlas V3.0 — Crédits des maillages anatomiques
+=================================================
+
+Tous les fichiers .glb associés à Marrow sont distribués sous CC BY-SA 4.0,
+inchangés par rapport aux fichiers publiés par Marrow :
+https://marrow-atlas.netlify.app/downloads/
+https://marrow-atlas.netlify.app/credits/
+Licence : https://creativecommons.org/licenses/by-sa/4.0/
+Le manifeste anatomy-manifest-download.json donne le lien original et SHA-256 de chaque fichier.
+
+MODÈLE MASCULIN
+Marrow (conversion, choix, renommage, regroupement, simplification et
+compression meshopt des modèles anatomiques), dérivé de :
+- Z-Anatomy, Gauthier Kervyn et contributeurs, CC BY-SA 4.0
+  https://www.z-anatomy.com/
+  https://github.com/LluisV/Z-Anatomy
+- BodyParts3D, © The Database Center for Life Science (DBCLS), Japan,
+  CC BY-SA 2.1 Japan.
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+- Z-Anatomy inclut également « Brainder » et « White matter » (University
+  of Washington), « Cranial Nerves and Foramina » (University of Dundee,
+  CAHID, CC BY 4.0) selon les crédits de Marrow.
+
+MODÈLE FÉMININ (PARTIEL)
+Marrow, dérivé du HuBMAP Human Reference Atlas :
+Kristen Browne et Heidi Schlehlein (2023), 3D Reference Organ Set for
+Female (United, Female v1.5), CC BY 4.0.
+https://doi.org/10.48539/HBM352.BTSQ.586
+https://humanatlas.io/
+https://github.com/hubmapconsortium/ccf-releases
+Données initiales : Visible Human Project, U.S. National Library of Medicine.
+Adaptation Marrow : CC BY-SA 4.0.
+
+Les maillages ne sont pas modifiés dans MedAtlas. Les couleurs, les légendes
+françaises, le rendu et les exercices sont ajoutés au moment de l'affichage
+par MedAtlas. Les couleurs sont conventionnelles ; les parties sont parfois
+regroupées et les variantes anatomiques ne sont pas exhaustivement représentées.
+Les adaptations de maillages éventuelles sont à diffuser avec attribution et
+CC BY-SA 4.0.
+
+RÉFÉRENCES TERMINOLOGIQUES FRANCOPHONES
+Pierre Bonnet, Anatomie humaine : bases pour une première approche,
+ULiège Library / Presses universitaires de Liège :
+https://e-publish.uliege.be/anatomie/
+Système nerveux central :
+https://e-publish.uliege.be/anatomie/chapter/section-3-le-systeme-nerveux-central/
+Système nerveux périphérique :
+https://e-publish.uliege.be/anatomie/chapter/section-4-le-systeme-nerveux-peripherique/
+Académie nationale de médecine : https://www.academie-medecine.fr/le-dictionnaire/
+Terminologia Anatomica / FIPAT : https://fipat.library.dal.ca/TA2/
+Les termes de Marrow ont été traduits en français de manière éditoriale ; aucune
+validation clinique exhaustive n'est revendiquée, ni validation par AMU.
+Les quiz sont des exercices originaux de repérage, pas des annales officielles.
+
+Le modèle historique Écorché, ses crédits et sa licence restent documentés à
+la racine, dans ATTRIBUTION-3D.txt.
+Les fichiers de Three.js et meshoptimizer gardent leurs licences MIT.
