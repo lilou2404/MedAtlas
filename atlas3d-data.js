@@ -1,3 +1,4 @@
+import {terminology} from './atlas3d-nomenclature.js';
 /* French catalogue for the unchanged Écorché anatomical meshes. Unknown terms remain in the
    original English and are not used in French quizzes. Mesh names are not medical validation. */
 export const MODEL_COMMIT='320805e06aee51e2e6f6b22533eb2a59d43f2d4d';
@@ -50,12 +51,14 @@ export function translatePart(meta, pos, bounds){
   const m=muscleMap[key];if(m){base='Muscle '+m;family=base;isFrench=true}
   else {let m2=key.match(/^(?:long|short|medial|lateral) head of (.+)$/);if(m2&&muscleMap[m2[1]]){let head=({long:'long',short:'court',medial:'médial',lateral:'latéral'})[key.split(' ')[0]];base='Muscle '+muscleMap[m2[1]]+' · chef '+head;family='Muscle '+muscleMap[m2[1]];isFrench=true}}
  }
+ const term=terminology(key);
+ if(term.label){base=term.label;family=term.family||base;isFrench=true;}
  if(!base){base=original;family=original}
  if(!region)region=regionFromPosition(pos,bounds);
  let label=base+(side&&isFrench?' ('+side+')':'');
  let source=layer==='bone'?(family==='Clavicule'||family==='Scapula (omoplate)'?open+'8-1-the-pectoral-girdle':family==='Vertèbre cervicale'||family==='Atlas (C1)'||family==='Axis (C2)'?open+'7-3-the-vertebral-column':refs[region]):layer.includes('muscle')?open+'11-introduction':null;
- const description=layer==='bone'?familyDesc[family]||'Maillage osseux identifié par son nom anatomique.':layer.includes('muscle')?'Maillage individuel issu du modèle anatomique.':layerNames[layer]+' du modèle anatomique.';
- return {original,label,base,family,region,side,layer,isFrench,description,source,fma:meta.fma||'',origin:meta.source||'',id:original};
+ const description=term.tissueLabel?'Structure non musculaire classée dans la couche musculaire du modèle.':layer==='bone'?familyDesc[family]||'Maillage osseux identifié par son nom anatomique.':layer.includes('muscle')?'Maillage individuel issu du modèle anatomique.':layerNames[layer]+' du modèle anatomique.';
+ return {original,label,base,family,region,side,layer,isFrench,reviewed:term.reviewed&&isFrench,quizEligible:term.reviewed&&isFrench&&!term.tissueLabel&&(layer==='bone'||layer.includes('muscle')),termSource:term.termSource,academySource:term.academySource,tissueLabel:term.tissueLabel,description,source,fma:meta.fma||'',origin:meta.source||'',id:original};
 }
 export function regionMatches(part,region){return region==='all'||part.region===region||(region==='arm'&&part.region==='hand')||(region==='leg'&&part.region==='foot')}
 export function quizKey(part,level){return level==='basic'?part.layer+'::'+part.family:part.id}

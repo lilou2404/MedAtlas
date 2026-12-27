@@ -33,3 +33,5 @@ body.atlas-expanded{overflow:hidden;overscroll-behavior:none}
 .compatibility3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.73rem;padding:6px 12px;color:var(--muted);border-bottom:1px solid var(--line)}
 .compatibility3 a{color:var(--accent2);font-weight:650}
 .viewer3.expanded .compatibility3{display:none}
+.term-status{font-size:.77rem;font-weight:650;border-radius:8px;padding:8px 10px;margin:10px 0}.term-ok{background:#e8f7ed;color:#216940}.term-pending{background:#fff1d8;color:#80520d}[data-theme=dark] .term-ok{background:#21392f;color:#a6e2b9}[data-theme=dark] .term-pending{background:#422f17;color:#f2d397}.term-reviewed{color:#258152}.atlas3-stat small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}.parts button small{flex-shrink:0}
+[data-module-link][hidden],.local-results[hidden]{display:none!important}

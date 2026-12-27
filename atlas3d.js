@@ -3,6 +3,8 @@ import {TapGesture} from './atlas3d-gestures.js';
 import {SoftwareRenderer} from './atlas3d-software.js';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const atlas2DVisible=()=>{try{return !(JSON.parse(localStorage.getItem('medatlas.v1')||'{}').hiddenModules||[]).includes('atlas')}catch{return true}};
+const fallbackLink=()=>atlas2DVisible()?'<a href="index.html#atlas" class="btn secondary">Ouvrir l’atlas 2D</a>':'<a href="index.html" class="btn secondary">Retour à l’accueil</a>';
 const mix=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 let stats={total:0,right:0,mistakes:{},history:[]};try{let s=JSON.parse(localStorage.getItem('medatlas.atlas3d.v2')||'null');if(s&&Number.isFinite(s.total)&&Number.isFinite(s.right))stats={...stats,...s}}catch{}
 const commitStats=()=>{try{localStorage.setItem('medatlas.atlas3d.v2',JSON.stringify(stats))}catch{};displayStats()};
@@ -61,14 +63,15 @@ async function init(){
   if(entries.length<150)throw new Error('Modèle incomplet ou incompatible');
   entries.sort((a,b)=>a.label.localeCompare(b.label,'fr'));
   $('#global-count').textContent=entries.length;
+  $('#review-count').textContent=entries.filter(e=>e.reviewed).length+' noms recoupés · '+entries.filter(e=>!e.reviewed).length+' à confirmer';
   ready=true;$('#loading').classList.add('hidden');setBusy(false);
   new ResizeObserver(resize).observe($('#stage'));resize();
   bindPointer();updateVisibility(true);renderLists();updateSelection();if(["#find","#identify","#type"].includes(location.hash))newMode(location.hash.slice(1));
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!usingSoftware)useLightMode();else fatal('Le moteur graphique a été interrompu. Réessaie ou passe à l’atlas 2D.','render')});
- }catch(e){console.error('MedAtlas 3D ('+step+'):',e);const messages={modules:'Les fichiers du moteur 3D n’ont pas pu être chargés. Vérifie que tous les fichiers V2.1 sont dans GitHub.',graphics:'Le navigateur n’a pas pu initialiser le moteur graphique. Essaie d’ouvrir MedAtlas directement dans Safari.',model:'Le fichier anatomique n’a pas pu être téléchargé ou décodé. Vérifie la connexion et la présence du fichier ecorche.meshopt.glb.',geometry:'Le modèle anatomique est incomplet ou incompatible.'};fatal(messages[step]||'Le modèle est indisponible.',step)}
+ }catch(e){console.error('MedAtlas 3D ('+step+'):',e);const messages={modules:'Les fichiers du moteur 3D n’ont pas pu être chargés. Vérifie que tous les fichiers V2.2 sont dans GitHub.',graphics:'Le navigateur n’a pas pu initialiser le moteur graphique. Essaie d’ouvrir MedAtlas directement dans Safari.',model:'Le fichier anatomique n’a pas pu être téléchargé ou décodé. Vérifie la connexion et la présence du fichier ecorche.meshopt.glb.',geometry:'Le modèle anatomique est incomplet ou incompatible.'};fatal(messages[step]||'Le modèle est indisponible.',step)}
 }
 function useLightMode(){const url=new URL(location.href);url.searchParams.set('rendu','leger');location.replace(url.href)}
-function fatal(message,step='graphics'){setExpanded(false);ready=false;setBusy(true);let l=$('#loading');l.classList.remove('hidden');l.innerHTML='<h3>Atlas 3D indisponible</h3><p>'+esc(message)+'</p><p class="small">Code : '+esc(step)+'</p><button class="btn" id="retryLoad">Réessayer</button><a href="index.html#atlas" class="btn secondary">Ouvrir l’atlas 2D</a><p class="small">Le reste de MedAtlas reste accessible.</p>';$('#retryLoad').onclick=()=>location.reload()}
+function fatal(message,step='graphics'){setExpanded(false);ready=false;setBusy(true);let l=$('#loading');l.classList.remove('hidden');l.innerHTML='<h3>Atlas 3D indisponible</h3><p>'+esc(message)+'</p><p class="small">Code : '+esc(step)+'</p><button class="btn" id="retryLoad">Réessayer</button>'+fallbackLink()+'<p class="small">Le reste de MedAtlas reste accessible.</p>';$('#retryLoad').onclick=()=>location.reload()}
 function resize(){if(!renderer||!camera)return;let r=$('#stage').getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();requestRender()}
 function requestRender(){if(!ready||framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;if(!ready)return;try{controls.update();renderer.render(scene,camera)}catch(e){console.error('MedAtlas render:',e);if(!usingSoftware)useLightMode();else fatal('Le rendu allégé a rencontré une erreur. Réessaie ou utilise l’atlas 2D.','render')}})}
 function renderColor(e,t){
@@ -156,13 +159,14 @@ function setExpanded(on){
 function renderLists(){
  if(!ready)return;const term=normalize($('#search').value),filtered=eligible().filter(e=>!term||normalize(e.label+' '+e.original+' '+e.family).includes(term));
  $('#list-count').textContent=filtered.length+' résultat(s)'+(hiddenParts.size?' · '+hiddenParts.size+' masqué(s)':'');
- $('#part-list').innerHTML=filtered.length?filtered.map(e=>'<button type="button" class="'+(selected===e?'selected':'')+'" data-part="'+esc(e.id)+'"><span>'+esc(e.label)+'</span>'+(hiddenParts.has(e.id)?'<small>masqué</small>':!e.isFrench?'<small>EN</small>':'')+'</button>').join(''):'<p class="small">Aucune structure dans cette sélection.</p>';
+ $('#part-list').innerHTML=filtered.length?filtered.map(e=>'<button type="button" class="'+(selected===e?'selected':'')+'" data-part="'+esc(e.id)+'"><span>'+esc(e.label)+'</span>'+(hiddenParts.has(e.id)?'<small>masqué</small>':!e.reviewed?'<small>à vérifier</small>':'<small class="term-reviewed">✓</small>')+'</button>').join(''):'<p class="small">Aucune structure dans cette sélection.</p>';
 }
 function selectPart(e,fit=true){
  if(!e)return;selected=e;if(hiddenParts.has(e.id))hiddenParts.delete(e.id);if(isolated&&isolated!==e.id)isolated=null;
  updateVisibility(false);highlight();renderLists();updateSelection();if(fit)fitBox(e.box,activeView);
 }
-function details(e){return '<span class="badge">'+esc(layerNames[e.layer]||e.layer)+'</span><h2>'+esc(e.label)+'</h2>'+(e.isFrench?'<div class="rawname">'+esc(e.original)+'</div>':'<div class="rawname">Nom original anglais · traduction à vérifier</div>')+'<p>'+esc(e.description)+'</p><div class="row" style="margin-top:11px"><span class="badge neutral">'+esc(regions[e.region])+'</span>'+(e.fma?'<span class="badge neutral">'+esc(e.fma)+'</span>':'')+'</div>'+(e.source?'<a class="source" href="'+e.source+'" target="_blank" rel="noopener">Référence anatomique OpenStax ↗</a>':'')+'<p class="small">Géométrie : '+esc(e.origin||'Écorché')+'.</p>'}
+function terminologyHtml(e){return '<div class="term-status '+(e.reviewed?'term-ok':'term-pending')+'">'+(e.reviewed?'✓ Nom français recoupé':'Traduction à confirmer · hors quiz')+'</div>'+(e.termSource&&e.reviewed?'<a class="source" href="'+e.termSource+'" target="_blank" rel="noopener">Référence terminologique TAH (FR) ↗</a>':'')+(e.academySource?'<a class="source" href="'+e.academySource+'" target="_blank" rel="noopener">Académie nationale de médecine ↗</a>':'')}
+function details(e){return '<span class="badge">'+esc(e.tissueLabel||layerNames[e.layer]||e.layer)+'</span><h2>'+esc(e.label)+'</h2><div class="rawname">'+esc(e.original)+'</div>'+terminologyHtml(e)+'<p>'+esc(e.description)+'</p><div class="row" style="margin-top:11px"><span class="badge neutral">'+esc(regions[e.region])+'</span>'+(e.fma?'<span class="badge neutral">'+esc(e.fma)+'</span>':'')+'</div>'+(e.source?'<a class="source" href="'+e.source+'" target="_blank" rel="noopener">Référence anatomique OpenStax ↗</a>':'')+'<p class="small">Géométrie : '+esc(e.origin||'Écorché')+'. Nom recoupé ≠ maillage validé ; latéralité issue du modèle.</p>'}
 function updateSelection(){
  $('#selection').innerHTML=selected?details(selected):'<span class="badge">Exploration</span><h2>Choisis une structure</h2><p>Clique sur le modèle ou utilise la liste pour l’identifier.</p>';
  for(let k of ['#focus','#isolate','#hide'])$(k).disabled=!selected||mode!=='explore';
@@ -177,7 +181,7 @@ function newMode(nextMode){
  if(mode!=='explore')renderQuiz();
 }
 function quizPool(onlyMistakes=false){
- const level=$('#level').value,arr=eligible().filter(e=>e.isFrench&&(e.layer==='bone'||e.layer.includes('muscle'))).filter(e=>!onlyMistakes||stats.mistakes[quizKey(e,level)]||stats.mistakes[quizKey(e,'exact')]||stats.mistakes[quizKey(e,'basic')]);
+ const level=$('#level').value,arr=eligible().filter(e=>e.quizEligible).filter(e=>!onlyMistakes||stats.mistakes[quizKey(e,level)]||stats.mistakes[quizKey(e,'exact')]||stats.mistakes[quizKey(e,'basic')]);
  const unique=new Map();for(let e of mix(arr)){const k=quizKey(e,level);if(!unique.has(k))unique.set(k,e)}return mix([...unique.values()])
 }
 function startQuiz(onlyMistakes=false){
@@ -190,10 +194,10 @@ function current(){return q?.queue[q.index]}
 function setupQuestion(){
  let c=current();if(!c)return;
  q.feedback=null;q.hint=false;hiddenParts.clear();isolated=null;peelMode=false;updateQuizTools();
- let choices=entries.filter(e=>e.isFrench&&e.layer===c.layer&&regionMatches(e,c.region)&&quizKey(e,q.level)!==quizKey(c,q.level));
+ let choices=entries.filter(e=>e.quizEligible&&e.layer===c.layer&&regionMatches(e,c.region)&&quizKey(e,q.level)!==quizKey(c,q.level));
  const unique=new Map();for(let e of mix(choices))if(!unique.has(quizKey(e,q.level)))unique.set(quizKey(e,q.level),e);
  // If a regional pool has too few alternatives, use the same anatomical layer.
- if(unique.size<3)for(let e of mix(entries.filter(e=>e.isFrench&&e.layer===c.layer&&quizKey(e,q.level)!==quizKey(c,q.level))))if(!unique.has(quizKey(e,q.level)))unique.set(quizKey(e,q.level),e);
+ if(unique.size<3)for(let e of mix(entries.filter(e=>e.quizEligible&&e.layer===c.layer&&quizKey(e,q.level)!==quizKey(c,q.level))))if(!unique.has(quizKey(e,q.level)))unique.set(quizKey(e,q.level),e);
  q.options=mix([c,...Array.from(unique.values()).slice(0,3)]);
  updateVisibility(true,{quizLayer:c.layer,focusRegion:c.region});
  // Identification/typing are visual recognition exercises: zoom in on highlighted part's region.
@@ -222,7 +226,7 @@ function renderQuiz(message=''){
  let body='<div class="quiz-card-meta"><span class="badge">'+(mode==='find'?'Cherche et trouve':mode==='identify'?'Identification':'Légendage')+'</span><small>'+ (q.index+1)+' / '+q.queue.length+'</small></div><div class="bar" style="margin-top:13px"><span style="width:'+q.index/q.queue.length*100+'%"></span></div><h2>'+esc(prompt)+'</h2><p>'+esc(mode==='find'?'Clique sur la zone correspondante du modèle. Tu peux faire pivoter le corps.':mode==='identify'?'Sélectionne la bonne réponse.':'Au niveau individuel, précise le côté si nécessaire.')+'</p>';
  if(mode==='identify')body+='<div class="quiz-answers">'+q.options.map(e=>'<button data-answer="'+esc(e.id)+'" '+(f?'disabled':'')+' class="'+(f?(quizKey(e,q.level)===quizKey(c,q.level)?'ok':f.chosen===e.id?'no':''):'')+'">'+esc(quizName(e,q.level))+'</button>').join('')+'</div>';
  if(mode==='type'&&!f)body+='<form id="answer-form" style="margin-top:13px"><input aria-label="Réponse" placeholder="Nom anatomique…" name="answer" required autocomplete="off"><button type="submit" class="btn full" style="margin-top:8px">Valider</button></form>';
- if(f)body+='<div class="answer-box '+(f.ok?'':'bad')+'"><strong>'+esc(f.ok?'Bonne réponse !':f.hint?'Réponse avec indice : '+quizName(c,q.level):'Réponse attendue : '+quizName(c,q.level))+'</strong><p>'+esc(c.description)+'</p>'+(c.source?'<a class="source" target="_blank" rel="noopener" href="'+c.source+'">Source OpenStax</a>':'')+'</div><button class="btn full" data-quiz="next">'+(q.index+1===q.queue.length?'Voir mon résultat':'Question suivante')+'</button>';
+ if(f)body+='<div class="answer-box '+(f.ok?'':'bad')+'"><strong>'+esc(f.ok?'Bonne réponse !':f.hint?'Réponse avec indice : '+quizName(c,q.level):'Réponse attendue : '+quizName(c,q.level))+'</strong><p>'+esc(c.description)+'</p>'+terminologyHtml(c)+(c.source?'<a class="source" target="_blank" rel="noopener" href="'+c.source+'">Source OpenStax</a>':'')+'</div><button class="btn full" data-quiz="next">'+(q.index+1===q.queue.length?'Voir mon résultat':'Question suivante')+'</button>';
  else body+='<div class="row quiz-controls" style="margin-top:13px">'+(mode==='find'?'<button class="btn secondary smallbtn" data-quiz="hint" '+(q.hint?'disabled':'')+'>Indice</button>':'')+'<button class="btn ghost smallbtn" data-quiz="skip">Passer</button></div>'+(q.hint?'<p class="small">Indice affiché : la question ne comptera pas comme réussie.</p>':'');
  body+='<p class="small">Score : '+q.right+' · '+(q.index+(f?1:0))+' réponse(s)</p>';el.innerHTML=body;
 }

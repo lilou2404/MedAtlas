@@ -1,4 +1,4 @@
-MedAtlas — Version 2.1 : Atlas 3D tactile et compatibilité mobile
+MedAtlas — Version 2.2 : Interface personnalisable et nomenclature
 ===============================================================
 
 MISE EN LIGNE
@@ -38,3 +38,26 @@ https://github.com/Charleeh/ecorche/blob/320805e06aee51e2e6f6b22533eb2a59d43f2d4
 
 Projet pédagogique indépendant, modèle adulte masculin non exhaustif.
 Les traductions et exercices nécessitent une relecture scientifique.
+
+V2.2 — PERSONNALISATION ET NOMENCLATURE
+Depuis Paramètres > Modules affichés, activer/désactiver les cours, atlas 2D,
+atlas 3D, QCM, flashcards, planning, carnet d'erreurs et statistiques.
+Les réglages sont conservés dans le navigateur, et les progrès ne sont pas
+effacés. Accueil, Sources et Paramètres restent accessibles.
+
+Contrôle terminologique du 27/12/2026 : 472 maillages ont un nom français
+recoupé, dont les 198 osseux ; 467 maillages sont admissibles aux quiz, car
+les structures fibreuses et tendineuses confirmées en sont exclues.
+162 maillages restent à confirmer et ne sont pas utilisés dans les quiz.
+Les dénominations sont recoupées avec les listes TAH français/anglais, par
+leurs identifiants de nomenclature ; les noms usuels et certains synonymes
+du carpe ont été comparés au dictionnaire de l'Académie nationale de médecine.
+Références détaillées dans Sources & validation et sur chaque fiche de
+structure confirmée. TAH, travaux en cours, Université de Fribourg,
+CC BY-SA 4.0 : https://ifaa.unifr.ch/Public/TNAEntryPage/
+FIPAT, Terminologia Anatomica, 2e édition (standard latin/anglais) :
+https://fipat.library.dal.ca/TA2/
+Académie nationale de médecine :
+https://www.academie-medecine.fr/le-dictionnaire/
+Il s'agit d'une vérification des noms, pas d'une validation indépendante
+de la forme, de la position ou de la latéralité des maillages ni des exercices.
