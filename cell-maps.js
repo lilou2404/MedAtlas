@@ -337,6 +337,230 @@ bcFormulaTiles('bc-yields','Bilans par glucose oxydé','Conventions usuelles de 
 bcFlow('bc-coupling','Couplage ou fuite de protons','Dans le modèle couplé, le retour H⁺ traverse l’ATP synthase ; une fuite dissipe le gradient.',
  [[260,51,'Chaîne respiratoire',168,51,'blue','Chaîne respiratoire','Transfert d’électrons couplé au pompage de H⁺.',[],true],[260,140,'Gradient H⁺',156,51,'pink','Force proton-motrice','Énergie électrochimique stockée.',[],true],[120,239,'ATP synthase',158,51,'green','Couplage','Retour des protons utilisé pour produire ATP.',[],true],[400,239,'Fuite H⁺',158,51,'gold','Découplage','Gradient dissipé sans synthèse équivalente d’ATP.',['decouplage protonique'],true],[120,321,'ATP',142,44,'purple','Phosphorylation','Produit utilisable par la cellule.',[],true],[400,321,'Chaleur',142,44,'pink','Dissipation thermique','Part de l’énergie dissipée en chaleur.',[],true]],[[0,1],[1,2],[1,3],[2,4],[3,5]],367);
 
+/* Physiologie cardiovasculaire — figures originales, représentation fonctionnelle. */
+const phLabel=(x,y,t)=>chemText(x,y,t,14);
+const phBox=(x,y,w,h,t,c='purple')=>bcBox(x,y,w,h,t,c,true);
+const phPoint=(t,d,x,y,a=[])=>pin(t,d,x,y,a);
+const phBlue='#497fac',phRed='#b95672',phGreen='#469b78',phGold='#b88a43';
+// Closed circuits in series: the right and left pumps connect pulmonary/systemic beds.
+add('ph-circuit','Deux pompes, deux circulations','Bleu : sang moins oxygéné ; rose : sang plus oxygéné. Modèle fonctionnel, non anatomique.',
+ phBox(110,84,150,62,'Oreillette droite|Ventricule droit','blue')+
+ phBox(410,84,150,62,'Oreillette gauche|Ventricule gauche','pink')+
+ phBox(260,42,138,46,'Poumons','green')+phBox(260,250,138,52,'Organes','gold')+
+ path('M110 52Q110 42 177 42',phBlue,4)+arrow(170,42,190,42,phBlue)+path('M329 42Q410 42 410 52',phRed,4)+arrow(380,42,404,48,phRed)+
+ path('M410 116V224Q410 250 331 250',phRed,4)+arrow(350,250,330,250,phRed)+
+ path('M190 250Q110 250 110 223V117',phBlue,4)+arrow(110,149,110,117,phBlue)+
+ phLabel(113,167,'Veines caves')+phLabel(413,167,'Aorte')+phLabel(260,140,'Débits moyens égaux')+phLabel(260,161,'à l’état stable'),
+ [phPoint('Cœur droit','Propulse le sang vers la circulation pulmonaire.',42,84,['ventricule droit','VD']),phPoint('Artères pulmonaires','Transportent le sang du cœur droit vers les poumons.',164,42,['artere pulmonaire']),phPoint('Capillaires pulmonaires','Lieu des échanges gazeux avec les alvéoles.',260,42,['poumons']),phPoint('Veines pulmonaires','Ramènent le sang oxygéné vers le cœur gauche.',354,43,['veine pulmonaire']),phPoint('Cœur gauche','Propulse le sang vers les organes systémiques.',478,84,['ventricule gauche','VG']),phPoint('Aorte','Tronc artériel de la circulation systémique.',410,207,['artere aorte']),phPoint('Capillaires systémiques','Échanges entre sang et tissus.',260,250,['organes']),phPoint('Veines caves','Ramènent le sang des organes vers le cœur droit.',110,207,['veine cave'])],295);
+// An ideal single-lead ECG, axis and electrical components.
+add('ph-ecg','ECG : dépolarisation et repolarisation','Tracé stylisé d’une dérivation, sans valeur diagnostique. Le temps n’est pas à l’échelle.',
+ bcArrow(32,235,490,235)+bcArrow(32,235,32,28)+phLabel(458,260,'Temps')+phLabel(70,18,'Potentiel')+
+ [62,102,142,182,222,262,302,342,382,422,462].map(x=>bcDash(x,35,x,222,'#ded4e5')).join('')+
+ [62,102,142,182,222].map(y=>bcDash(33,y,486,y,'#ded4e5')).join('')+
+ path('M42 166H73Q86 129 99 129Q112 129 125 166H170L183 184L198 53L210 204L226 166H298Q330 110 354 114Q380 114 405 166H480',C.purple,3.8)+
+ path('M73 198V209H170V198',phBlue,2)+phLabel(128,225,'PR')+path('M226 196V209H298V196',phGreen,2)+phLabel(262,225,'ST')+
+ phLabel(99,113,'P')+phLabel(199,36,'QRS')+phLabel(355,99,'T'),
+ [phPoint('Dépolarisation atriale','L’onde P correspond à l’activation électrique des oreillettes.',99,129,['onde P']),phPoint('Intervalle PR','Du début de P au début de QRS : temps de conduction atrioventriculaire au sens large.',125,209,['PR','intervalle PQ']),phPoint('Dépolarisation ventriculaire','Le complexe QRS reflète l’activation électrique des ventricules.',198,53,['QRS','complexe QRS']),phPoint('Segment ST','Ventricules globalement dépolarisés.',262,166,['ST']),phPoint('Repolarisation ventriculaire','L’onde T correspond au retour électrique des ventricules.',355,114,['onde T'])],278);
+add('ph-ap','Potentiels d’action : myocyte et pacemaker','Schémas comparatifs, potentiels et durées approximatifs. Les numéros représentent les phases.',
+ bcPanel(12,21,496,170)+bcPanel(12,207,496,170)+
+ phLabel(157,43,'Myocyte ventriculaire')+phLabel(171,230,'Cellule sinusale')+
+ bcArrow(51,164,481,164)+bcArrow(51,164,51,50)+bcArrow(51,351,481,351)+bcArrow(51,351,51,237)+
+ phLabel(45,67,'+20')+phLabel(470,43,'mV')+phLabel(45,158,'−90')+phLabel(45,252,'0')+phLabel(470,230,'mV')+phLabel(45,344,'−60')+
+ path('M66 158H123L135 68L149 78Q180 80 216 85Q275 88 298 110Q316 148 331 158H475',phRed,4)+
+ [ [96,150,'4'],[125,94,'0'],[152,62,'1'],[224,75,'2'],[312,125,'3'] ].map(([x,y,t])=>phLabel(x,y,t)).join('')+
+ path('M66 342Q110 334 151 298Q172 269 185 254Q193 252 201 262Q222 316 250 342Q290 337 332 298Q355 269 369 254Q379 252 386 264Q405 316 432 342L475 329',phBlue,4)+
+ phLabel(102,322,'4')+phLabel(165,275,'0')+phLabel(225,302,'3')+phLabel(307,366,'Temps →'),
+ [phPoint('Phase 0 ventriculaire','Dépolarisation rapide par ouverture des canaux Na⁺.',135,68,['0 ventriculaire','depolarisation rapide']),phPoint('Plateau ventriculaire','Phase 2 ; entrée de Ca²⁺ L opposée aux courants K⁺ sortants.',220,86,['phase 2','plateau']),phPoint('Repolarisation ventriculaire','Phase 3 principalement due aux courants K⁺ sortants.',310,135,['phase 3 ventriculaire']),phPoint('Repos ventriculaire','Phase 4 stable, proche de −90 mV.',401,158,['phase 4 ventriculaire','repos']),phPoint('Dépolarisation diastolique','Phase 4 sinusale spontanée, avec contribution de If.',116,327,['phase 4 sinusale','automatisme']),phPoint('Dépolarisation nodale','Phase 0 du nœud sinusal dominée par le courant calcique.',184,254,['phase 0 sinusale','depolarisation sinusale']),phPoint('Repolarisation nodale','Phase 3 sinusale par courants K⁺ sortants.',230,320,['phase 3 sinusale'])],395);
+// Four ventricular states, simple chamber and directional flow. All labels are functional clues, not anatomical artwork.
+const phChamber=(x,y,fill,flow)=>{
+ let art=rect(x-43,y-38,86,75,'#f8e9eb',16,'#a85b72',2)+rect(x-33,y+28-fill,66,fill,'#d9a1ad',6,'#a85b72',.8)+
+ line(x-39,y-42,x-6,y-42,phBlue,3)+line(x+6,y-42,x+39,y-42,phRed,3);
+ if(flow==='in')art+=arrow(x-22,y-67,x-22,y-43,phBlue);
+ if(flow==='out')art+=arrow(x+22,y-44,x+22,y-68,phRed);
+ if(flow==='closed')art+=line(x-32,y-49,x-12,y-49,C.purple,5)+line(x+12,y-49,x+32,y-49,C.purple,5);
+ return art;
+};
+add('ph-cycle','Le cycle cardiaque en quatre temps','Chaque case représente le VG. Flèche bleue : entrée ; flèche rose : éjection. Les volumes sont schématiques.',
+ bcPanel(10,15,243,156)+bcPanel(267,15,243,156)+bcPanel(267,181,243,156)+bcPanel(10,181,243,156)+
+ phChamber(130,100,55,'in')+phChamber(390,100,55,'closed')+phChamber(390,266,25,'out')+phChamber(130,266,25,'closed')+
+ phLabel(130,154,'V ↑ · P basse')+phLabel(390,154,'V stable · P ↑')+phLabel(390,320,'V ↓ · P élevée')+phLabel(130,320,'V stable · P ↓')+
+ arrow(240,93,266,93)+arrow(490,166,490,181)+arrow(268,259,251,259)+arrow(27,182,27,171),
+ [phPoint('Remplissage','Valves AV ouvertes, artérielles fermées ; V augmente jusqu’au VTD.',87,99,['diastole','remplissage ventriculaire']),phPoint('Contraction isovolumétrique','Toutes fermées ; pression croissante à volume constant.',347,99,['contraction isovolumique']),phPoint('Éjection','Valves artérielles ouvertes, AV fermées ; volume diminue.',347,265,['systole ejection']),phPoint('Relaxation isovolumétrique','Toutes fermées ; pression diminue à volume constant (VTS).',87,265,['relaxation isovolumique'])],350);
+add('ph-pv','Boucle pression-volume du ventricule gauche','Sens antihoraire. Points et valeurs indicatifs : VTS ≈ 50 mL, VTD ≈ 120 mL.',
+ bcArrow(65,292,488,292)+bcArrow(65,292,65,20)+phLabel(286,318,'Volume (mL)')+phLabel(112,19,'P (mmHg)')+
+ bcDash(65,62,475,62)+bcDash(65,139,475,139)+bcDash(65,273,475,273)+
+ phLabel(42,66,'120')+phLabel(42,143,'80')+phLabel(42,277,'10')+phLabel(65,307,'0')+phLabel(186,307,'50')+phLabel(420,307,'120')+
+ path('M186 272Q270 273 420 258L420 139C403 70 350 45 275 54Q214 65 186 112L186 272Z',C.purple,3,'#e1d3f0','fill-opacity=".45"')+
+ arrow(269,270,321,266,phGreen)+arrow(420,205,420,163,phRed)+arrow(346,49,294,51,phRed)+arrow(186,149,186,198,phBlue)+
+ phLabel(299,167,'Travail')+phLabel(299,185,'par battement')+
+ path('M186 281V287M186 285H420M420 281V287',phGreen,2),
+ [phPoint('Ouverture mitrale','Début de remplissage après relaxation.',186,272,['ouverture valve mitrale']),phPoint('Fermeture mitrale','Fin de remplissage (VTD) ; début contraction isovolumétrique.',420,258,['VTD','fermeture valve mitrale']),phPoint('Ouverture aortique','Pression VG dépasse la pression aortique ; début éjection.',420,139,['ouverture valve aortique']),phPoint('Fermeture aortique','Fin éjection (VTS), début relaxation isovolumétrique.',186,112,['VTS','fermeture valve aortique']),phPoint('Volume d’éjection systolique','Largeur = VTD − VTS.',303,285,['VES','largeur']),phPoint('Travail mécanique externe','Aire interne de la boucle, travail net par cycle.',300,201,['travail cardiaque','aire'])],336);
+add('ph-volumes','VTD, VTS et VES : visualiser les volumes','Exemple : VTD 130 mL, VTS 55 mL. La différence vaut 75 mL.',
+ bcArrow(73,270,480,270)+bcArrow(73,270,73,28)+phLabel(95,18,'mL')+
+ [0,50,100,130].map(v=>{let y=270-v*1.6;return bcDash(73,y,475,y,'#ded4e5')+phLabel(43,y+5,String(v))}).join('')+
+ rect(134,182,84,88,'#b8a2df',4,'#8064ad',1.8)+rect(134,62,84,120,'#e9a7b5',4,'#a85b72',1.8)+rect(302,182,84,88,'#b8a2df',4,'#8064ad',1.8)+
+ phLabel(176,291,'Fin diastole')+phLabel(344,291,'Fin systole')+path('M231 63H251V181H231',phRed,2)+phLabel(265,115,'75')+
+ phLabel(176,126,'75')+phLabel(176,230,'55')+phLabel(344,230,'55'),
+ [phPoint('Volume télédiastolique','130 mL au total avant éjection.',133,62,['VTD']),phPoint('Volume d’éjection systolique','75 mL éjectés à chaque battement.',176,126,['VES']),phPoint('Volume télésystolique','55 mL demeurent après éjection.',344,221,['VTS']),phPoint('Fraction d’éjection','75/130 ≈ 57,7 % du VTD sont éjectés.',250,126,['FE','fraction ejection'])],312);
+add('ph-starling','Frank-Starling et contractilité','Courbes de principe : VES en fonction de la précharge, à postcharge comparable.',
+ bcGraph('Précharge (VTD comme indice)','VES')+
+ path('M83 250C130 240 184 160 245 126S365 93 465 90',C.purple,4)+
+ path('M83 232C130 210 184 114 245 87S365 56 465 55',phGreen,4)+
+ bcDash(171,180,171,285)+bcDash(341,98,341,285)+arrow(171,179,340,99,phBlue)+
+ phLabel(374,45,'Inotropisme ↑')+phLabel(374,120,'Référence')+phLabel(185,305,'A')+phLabel(341,305,'B'),
+ [phPoint('Précharge initiale','Point A sur la relation de référence.',171,184,['point A']),phPoint('Précharge augmentée','Point B : plus de remplissage, VES accru sur la même courbe.',341,100,['point B']),phPoint('Relation de Frank-Starling','Le VES monte avec la précharge, dans les limites physiologiques.',275,116,['courbe de reference','Frank Starling']),phPoint('Contractilité augmentée','Courbe supérieure : pour même précharge, VES supérieur.',278,75,['inotropisme positif','contractilite'])],333);
+add('ph-resistance','Résistance vasculaire et rayon','Comparaison idéale à ΔP, longueur et viscosité constantes. R ∝ 1/r⁴.',
+ rect(42,64,435,96,'#efdbe3',15,'#af5a71',3)+rect(42,87,435,50,'#f0bbc7',10,'none')+
+ rect(42,207,435,58,'#efdbe3',13,'#af5a71',3)+rect(42,224,435,25,'#f0bbc7',7,'none')+
+ arrow(80,112,430,112,phRed)+arrow(200,236,230,236,phRed)+
+ arrow(128,112,128,88,C.purple)+arrow(128,236,128,224,C.purple)+
+ phLabel(260,49,'Rayon r')+phLabel(260,192,'Rayon r/2')+phLabel(260,290,'R × 16 · Q ÷ 16'),
+ [phPoint('Rayon initial','Détermine fortement la résistance hydraulique.',128,89,['r']),phPoint('Débit initial','Plus grand à gradient de pression identique.',375,112,['Q initial']),phPoint('Rayon divisé par deux','Réduction de moitié du rayon dans le modèle.',128,224,['r/2']),phPoint('Débit diminué','Seizième du débit initial si ΔP fixe.',230,236,['Q/16','debit divise par 16']),phPoint('Résistance multipliée par seize','Conséquence de la dépendance en 1/r⁴.',365,290,['R x 16','16 R'])],307);
+add('ph-micro','Microcirculation : filtration et retour lymphatique','Schéma de principe d’un capillaire systémique ; les flèches représentent des flux ou forces.',
+ rect(24,92,472,78,'#f5e1e6',15,'#a85b72',2)+rect(24,115,472,32,'#e9a7b5',12,'#b76d80',1.2)+arrow(54,130,460,130,phRed)+
+ rect(18,184,484,87,'#efeaf7',10,'#c6b6d5',1)+phLabel(260,201,'Interstitium')+
+ arrow(125,155,125,225,phBlue)+arrow(244,221,244,154,phGold)+
+ path('M330 242H455Q476 242 476 220V190',phGreen,11)+arrow(354,242,439,242,phGreen)+
+ phLabel(95,77,'Artériole')+phLabel(430,77,'Veinule')+
+ phLabel(123,245,'Pc')+phLabel(246,245,'πc')+phLabel(400,265,'Lymphe'),
+ [phPoint('Artériole','Règle l’apport sanguin au réseau capillaire.',49,115,['arteriole afferente']),phPoint('Capillaire','Interface d’échanges entre le sang et les tissus.',266,130,['reseau capillaire']),phPoint('Pression hydrostatique capillaire','Pc favorise la sortie d’eau vers l’interstitium.',125,183,['Pc','pression hydrostatique']),phPoint('Pression oncotique plasmatique','πc s’oppose à la filtration nette ; ce n’est pas une réabsorption veineuse obligatoire.',244,183,['pi c','pression oncotique']),phPoint('Drainage lymphatique','Capte le liquide interstitiel filtré et les protéines.',420,242,['lymphe','vaisseau lymphatique']),phPoint('Veinule','Draine le réseau capillaire vers les veines.',469,115,['veinule post capillaire'])],300);
+bcFlow('ph-baro','Baroréflexe en cas de chute de pression','Relie capteurs, centre bulbaire et commandes effectrices. Rétrocontrôle négatif.',
+ [[260,41,'PA ↓',130,48,'pink','Baisse de pression artérielle','Stimulus initial.', ['PA basse'],true],[260,122,'Distension ↓|Afférences ↓',172,55,'blue','Barorécepteurs','Sinus carotidien et crosse aortique ; moins de potentiels afférents.', ['barorecepteurs arteriels'],true],[260,215,'Intégration|bulbaire',145,52,'purple','Centre cardiovasculaire bulbaire','Le noyau du tractus solitaire reçoit les afférences.', ['NTS','bulbe'],true],[125,307,'Sympathique ↑',156,50,'pink','Activation sympathique','Augmente FC, contractilité, tonus veineux et artériolaire.',['sympathique'],true],[395,307,'Vague ↓',140,50,'blue','Diminution parasympathique','La diminution du frein vagal accélère le cœur.',['parasympathique','nerf vague'],true],[260,404,'DC et RVS ↑|PA tend à ↑',185,54,'green','Réponse compensatrice','La pression tend à revenir vers sa valeur de départ.',['retrocontrole negatif'],true]],[[0,1],[1,2],[2,3],[2,4],[3,5],[4,5]],448);
+bcFlow('ph-raas','SRAA : restaurer le volume et la pression','Le rein ajuste le bilan sodé et hydrique ; l’angiotensine II a aussi un effet vasculaire.',
+ [[260,38,'Perfusion rénale ↓',184,46,'pink','Baisse de perfusion rénale','Un des stimuli de libération de rénine.',[],true],[260,115,'Rénine',133,44,'blue','Rénine','Enzyme rénale qui clive l’angiotensinogène.',['renine'],true],[260,188,'Angiotensine I',152,45,'purple','Angiotensine I','Produit du clivage de l’angiotensinogène.', ['Ang I','Angiotensine 1'],true],[260,260,'Angiotensine II',152,45,'gold','Angiotensine II','Produite notamment par l’enzyme de conversion.',['Ang II','Angiotensine 2'],true],[100,350,'Vasoconstriction',174,50,'pink','Vasoconstriction','Augmente la résistance vasculaire.',[],true],[285,350,'Aldostérone',136,50,'green','Aldostérone','Augmente la réabsorption de sodium dans le néphron distal.',[],true],[447,350,'ADH / soif',120,50,'blue','ADH et soif','Favorisent la rétention et l’apport hydrique.', ['ADH','vasopressine'],true]],[[0,1],[1,2],[2,3,'ECA'],[3,4],[3,5],[3,6]],396);
+
+/* V4.6.2 — 29 schémas de physiologie originaux et non à l'échelle. */
+const physP=(n,d,x,y,a=[])=>phPoint(n,d,x,y,a);
+const L=phLabel, B=phBox, A=arrow;
+const flowPhys=(id,title,sub,ns,es,h=330)=>bcFlow(id,title,sub,ns.map(([x,y,t,w,hh,c,n,d,a])=>[x,y,t,w,hh,c,n,d,a||[],true]),es,h);
+add('pn-neuron','Organisation d’un neurone','Propagation habituelle du signal de gauche à droite.',
+ path('M99 143Q58 115 38 59M73 122L26 111M67 103L81 67M93 156Q47 165 27 212M56 178L32 157M97 172L62 234M111 131L118 53',C.purple,7)+el(138,151,53,43,'#e1d0f0',C.purple,2)+cir(140,151,18,C.lav)+path('M186 151H468',C.purple,7)+[226,288,350,412].map(x=>rect(x-25,135,50,32,'#d9e8f4',12,phBlue,2)).join('')+path('M467 151L492 114M467 151L501 151M467 151L492 191',C.purple,5)+[114,151,191].map(y=>cir(y===151?501:492,y,6,C.pink)).join('')+A(199,224,475,224,phGreen)+L(335,249,'Propagation'),
+ [physP('Dendrites','Réception de nombreux signaux synaptiques.',52,89),physP('Soma','Corps cellulaire et intégration des signaux.',139,189,['corps cellulaire']),physP('Segment initial','Zone fréquente de déclenchement du PA.',194,152),physP('Gaine de myéline','Isole électriquement un segment axonal.',288,135,['myeline']),physP('Nœud de Ranvier','Interruption entre deux internœuds.',381,151,['noeud']),physP('Terminaison synaptique','Transmet le signal à une cellule cible.',490,191,['bouton synaptique'])],270);
+add('pn-ap','Potentiel d’action neuronal','Courbe schématique ; les valeurs varient selon le neurone.',
+ bcGraph('Temps (ms, principe)','Vm (mV)')+[[48,'+30'],[199,'−55'],[226,'−70']].map(([y,t])=>bcDash(65,y,483,y)+L(38,y+5,t)).join('')+path('M68 226H130Q154 226 179 198Q195 179 204 91Q213 48 235 48Q259 48 280 148Q301 232 325 248Q354 271 381 226H479',C.purple,4)+L(395,213,'Repos')+L(137,190,'Seuil'),
+ [physP('Seuil','Dépolarisation déclenchant la régénération du PA.',179,198),physP('Dépolarisation','Entrée de Na⁺ par canaux voltage-dépendants.',207,103),physP('Pic','Inactivation Na⁺ et activation K⁺ contribuent à la fin de la montée.',236,48,['overshoot']),physP('Repolarisation','Sortie de K⁺ et inactivation Na⁺ ramènent Vm vers le repos.',285,165),physP('Hyperpolarisation','Conductance K⁺ transitoirement élevée.',338,255)],330);
+add('pn-myel','Conduction saltatoire','Les courants locaux se propagent sous la gaine et le potentiel d’action est régénéré aux nœuds.',
+ path('M28 148H489',C.purple,9)+[97,225,353,460].map((x,i)=>rect(x-(i===3?35:49),122,i===3?70:98,51,'#dcecf6',18,phBlue,2)+rect(x-(i===3?30:42),131,i===3?60:84,33,'#f1f7fa',14,phBlue,1)).join('')+
+ [161,289,415].map(x=>path('M'+x+' 135v-15M'+x+' 161v15',phRed,4)).join('')+
+ [161,289].map(x=>path('M'+x+' 104Q'+(x+64)+' 47 '+(x+128)+' 104',phGreen,3)+A(x+111,90,x+128,104,phGreen)).join('')+L(260,207,'Courants locaux et régénération du PA'),
+ [physP('Axone','Membrane excitable et conducteur axial.',44,148),physP('Myéline','Augmente la résistance et diminue la capacitance membranaire.',225,123),physP('Nœud de Ranvier','Riche en canaux Na⁺ voltage-dépendants.',289,147),physP('Conduction saltatoire','Régénération du PA aux nœuds successifs.',349,80)],250);
+add('pn-synapse','Synapse chimique','Exemple de transmission chimique excitatrice.',
+ path('M215 10V56Q118 78 122 149Q126 177 160 177H360Q394 177 398 149Q402 78 305 56V10',C.purple,3,'#e5daf2')+
+ [175,220,265,310,350].map((x,i)=>cir(x,119+(i%2)*18,15,C.gold)+cir(x-4,115+(i%2)*18,3,phRed)+cir(x+5,124+(i%2)*18,3,phRed)).join('')+
+ rect(134,164,29,25,C.blue,5)+A(149,211,149,191,phBlue)+[229,248,275,302,325].map((x,i)=>cir(x,188+(i%3)*9,4,phRed)).join('')+
+ rect(35,222,450,50,'#d7ecdf',13,phGreen,2)+[227,286,338].map(x=>rect(x-11,207,22,32,C.lav,6)).join('')+A(285,239,285,258,phGreen)+L(82,206,'Ca²⁺')+L(426,199,'Fente'),
+ [physP('Bouton présynaptique','Terminaison du neurone qui libère le médiateur.',260,40),physP('Vésicules synaptiques','Contiennent un neurotransmetteur.',265,121),physP('Canal calcique voltage-dépendant','L’entrée de Ca²⁺ déclenche l’exocytose.',148,171,['canal calcium','canal Ca2+']),physP('Fente synaptique','Diffusion de neurotransmetteurs entre les membranes.',324,196),physP('Récepteur postsynaptique','Transforme le signal chimique en réponse cellulaire.',285,216)],300);
+add('pn-sum','Intégration des potentiels postsynaptiques','Réponses graduées stylisées ; le seuil est franchi si les dépolarisations s’additionnent suffisamment.',
+ bcGraph('Temps','Vm')+bcDash(65,107,480,107)+L(111,98,'Seuil')+bcDash(65,201,480,201)+L(103,218,'Repos')+
+ path('M67 201H115Q121 151 145 170Q164 199 186 201H214Q229 149 241 166Q249 177 253 158Q259 102 274 98Q296 151 312 195H334Q348 241 372 226Q395 202 475 201',C.purple,4)+L(150,274,'A')+L(262,274,'B')+L(369,274,'C'),
+ [physP('PPSE isolé','Dépolarisation sous le seuil.',129,163,['PPSE','potentiel postsynaptique excitateur']),physP('Sommation temporelle','Deux PPSE rapprochés s’additionnent.',254,157),physP('Seuil franchi','Un PA peut être déclenché au segment initial (non représenté).',275,98,['seuil']),physP('PPSI','Hyperpolarisation ou inhibition par conductance accrue.',354,237,['potentiel postsynaptique inhibiteur'])],330);
+add('pd-motility','Péristaltisme digestif','Le contenu avance grâce à la contraction en amont et au relâchement en aval.',
+ path('M20 70H104Q144 70 170 107Q194 133 219 89Q260 61 490 70V237Q260 247 219 211Q194 169 170 205Q144 237 104 237H20Z',phRed,3,'#f3dbe3')+
+ path('M20 112H110Q145 112 173 140Q200 157 226 118Q269 94 491 112V195Q269 213 226 190Q200 151 173 169Q145 195 110 195H20Z',phRed,2,'#fff6ed')+
+ el(284,153,53,32,C.gold,'#ae8249',2)+A(321,153,440,153,phGreen)+L(173,50,'Amont')+L(407,50,'Aval')+A(171,85,171,126,phRed)+A(171,222,171,181,phRed),
+ [physP('Contraction circulaire','Rétrécissement en amont du bol.',174,105),physP('Bol alimentaire','Contenu propulsé par les différences de pression.',284,153,['bol','chyme']),physP('Relâchement en aval','Facilite la progression du contenu.',414,113),physP('Péristaltisme','Déplacement net du contenu vers l’aval.',404,153)],265);
+add('pd-gastric','Sécrétion gastrique','Comparaison fonctionnelle des cellules ; positionnement schématique, pas une coupe histologique.',
+ rect(22,25,476,62,'#f5e5bb',10,'#b88a43')+L(260,53,'Lumière gastrique')+
+ [[100,153,'H⁺','pink'],[260,153,'Pepsinogène','blue'],[418,153,'Mucus / HCO₃⁻','green']].map(([x,y,t,c])=>B(x,y,142,58,t,c)+A(x,120,x,88,phRed)).join('')+
+ B(112,260,134,48,'Histamine','purple')+B(260,260,124,48,'Gastrine','gold')+B(414,260,142,48,'Somatostatine','gray')+A(112,234,100,184,phGreen)+A(246,236,132,180,phGreen)+path('M343 260H330M343 252V268',phRed,3),
+ [physP('Cellule pariétale','Sécrète HCl et facteur intrinsèque.',100,153),physP('Cellule principale','Sécrète du pepsinogène.',260,153),physP('Cellules à mucus','Barrière protectrice mucus-bicarbonate.',417,153),physP('Cellule ECL','Histamine stimulant la sécrétion acide.',112,260,['ECL']),physP('Cellule G','Gastrine stimulant la sécrétion acide, notamment via ECL.',260,260),physP('Cellule D','Somatostatine inhibitrice.',414,260)],305);
+flowPhys('pd-ducts','Sécrétions biliaires et pancréatiques','Les sécrétions rejoignent le duodénum ; l’anatomie des conduits peut varier.',
+ [[105,44,'Foie',136,52,'green','Foie','Produit la bile.'],[105,149,'Réservoir',136,52,'gold','Vésicule biliaire','Stocke et concentre la bile.',['vesicule']],[405,44,'Acini',150,52,'pink','Acini pancréatiques','Sécrètent des enzymes digestives.'],[405,149,'Canaux',150,52,'blue','Canaux pancréatiques','Sécrètent notamment HCO₃⁻ et conduisent le suc.'],[260,263,'Intestin proximal',172,58,'purple','Duodénum','Reçoit la bile et le suc pancréatique.']],[[0,1],[1,4],[2,3],[3,4]],310);
+flowPhys('pd-lipid','Digestion et absorption des lipides','Voie principale des lipides à longue chaîne.',
+ [[260,37,'TG + bile',155,48,'gold','Émulsification','Les sels biliaires facilitent la dispersion des lipides.'],[260,112,'AG + 2-MAG',154,48,'pink','Lipase pancréatique','Hydrolyse les triglycérides avec la colipase.',['lipase']],[118,203,'Micelles',145,48,'blue','Micelles mixtes','Amènent les produits de digestion au bord en brosse.',['micelles']],[400,203,'TG',144,48,'green','Réestérification','Resynthèse de triglycérides dans l’entérocyte.'],[400,291,'Lymphe',144,48,'purple','Chylomicrons','Transportent les lipides vers la lymphe puis le sang.']],[[0,1],[1,2],[2,3],[3,4]],332);
+add('pd-enterocyte','Transport à travers un entérocyte','Lumière à gauche, interstitium à droite : les gradients sont entretenus par la Na⁺/K⁺-ATPase.',
+ rect(134,38,245,249,'#e8def3',14,C.purple,2)+L(64,22,'Lumière')+L(254,22,'Entérocyte')+L(449,22,'Sang')+
+ [78,142,206].map((y,i)=>B(134,y,86,40,['Na⁺ + Glc','Fructose','H⁺ + peptide'][i],'blue')+A(60,y,87,y,phBlue)+A(180,y,220,y,phGreen)).join('')+
+ B(379,101,82,42,'Oses','green')+A(422,101,476,101,phGreen)+B(379,241,84,48,'3Na⁺|2K⁺','gold')+A(422,231,476,231,phRed)+A(476,250,422,250,phBlue)+L(255,266,'ATP → ADP'),
+ [physP('SGLT1','Cotransport apical sodium-glucose et galactose.',134,78),physP('GLUT5','Diffusion facilitée apicale du fructose.',134,142),physP('PEPT1','Cotransport H⁺ et di-/tripeptides.',134,206),physP('GLUT2','Sortie basolatérale des monosaccharides.',379,101),physP('Na⁺/K⁺-ATPase','Maintient le gradient sodique.',379,241,['pompe sodium potassium'])],304);
+add('pe-receptor','Récepteurs hormonaux','Deux grandes familles de mécanismes : les hormones ne signalent pas toutes de la même façon.',
+ bcPanel(10,14,244,298)+bcPanel(266,14,244,298)+L(132,38,'A — hydrophile')+L(388,38,'B — lipophile')+
+ rect(23,88,218,25,C.gold,5)+rect(279,88,218,25,C.gold,5)+cir(132,62,12,C.pink)+B(132,100,65,41,'R','blue')+A(132,121,132,163)+B(132,186,159,44,'Relais','green')+A(132,210,132,254)+B(132,272,155,44,'Réponse','purple')+
+ cir(381,62,12,C.pink)+A(381,75,381,128)+B(381,151,132,43,'Hormone + R','blue')+A(381,175,381,206)+el(381,251,92,42,'#e5d7ee',C.purple,2)+path('M323 245Q350 223 371 245T438 245M323 258Q349 235 371 258T438 258',C.purple,2),
+ [physP('Récepteur membranaire','Fixe une hormone hydrophile sans traversée obligatoire de la membrane.',132,100),physP('Second messager','Relais intracellulaire possible : AMPc, Ca²⁺, etc.',132,186),physP('Récepteur intracellulaire','Fixe une hormone lipophile ; peut se situer dans cytosol ou noyau.',381,151),physP('Transcription','Le complexe peut moduler l’expression de gènes.',381,251)],326);
+add('pe-pituitary','Hypothalamus et hypophyse','Deux voies fonctionnelles reliant le cerveau aux hormones hypophysaires.',
+ B(260,53,258,59,'Hypothalamus','purple')+path('M193 82V178',phRed,11)+path('M327 82V178',phBlue,7)+[0,1,2,3].map(i=>path('M'+(177+i*10)+' 91V151',phRed,1.8)).join('')+
+ B(160,218,220,69,'Lobe antérieur','pink')+B(392,218,184,69,'Lobe postérieur','blue')+A(160,254,160,287,phRed)+A(392,254,392,287,phBlue)+L(160,305,'TSH, ACTH, GH…')+L(392,305,'ADH, ocytocine'),
+ [physP('Hypothalamus','Produit hormones de libération et ADH/ocytocine.',260,53),physP('Système porte hypothalamo-hypophysaire','Transporte les facteurs régulateurs vers l’adénohypophyse.',193,140,['systeme porte']),physP('Adénohypophyse','Lobe antérieur : synthétise ses hormones.',160,218,['antehypophyse']),physP('Axones hypothalamiques','Transportent ADH et ocytocine vers la neurohypophyse.',327,140),physP('Neurohypophyse','Stocke et libère ADH et ocytocine synthétisées dans l’hypothalamus.',392,218,['posthypophyse'])],326);
+add('pe-feedback','Axe endocrinien et rétrocontrôle','Exemple générique : hormone périphérique contrôlant en retour l’axe.',
+ B(260,48,180,48,'Hypothalamus','purple')+A(260,72,260,111)+B(260,139,180,49,'Hypophyse','blue')+A(260,164,260,203)+B(260,230,180,49,'Glande cible','pink')+A(260,255,260,283)+B(260,309,180,49,'Hormone périph.','green')+
+ path('M352 309H464V48H355',phRed,2.5)+path('M355 38V58M464 138H355M355 129V148',phRed,2.5)+L(433,181,'−'),
+ [physP('Facteur hypothalamique','Stimule ou inhibe les cellules hypophysaires.',260,92),physP('Hormone trophique','Stimule une glande endocrine cible.',260,184),physP('Glande endocrine périphérique','Produit l’hormone effectrice.',260,230),physP('Rétrocontrôle négatif','L’hormone périphérique freine l’axe en amont.',464,138)],346);
+flowPhys('pe-glucose','Contrôle endocrine de la glycémie','Comparaison des réponses après hausse ou baisse de glycémie.',
+ [[129,38,'Glycémie ↑',160,48,'pink','Hyperglycémie relative','Stimule notamment la cellule β.'],[389,38,'Glycémie ↓',160,48,'blue','Hypoglycémie relative','Stimule notamment la cellule α.'],[129,133,'Cellule β',160,50,'purple','Insuline','Favorise stockage et utilisation du glucose.'],[389,133,'Cellule α',160,50,'gold','Glucagon','Favorise la production hépatique de glucose.'],[129,238,'Stockage ↑|Production ↓',185,65,'green','Réponse à l’insuline','Glycogénogenèse et captation dans muscle/adipocytes.'],[389,238,'Production|hépatique ↑',188,65,'green','Réponse au glucagon','Glycogénolyse et néoglucogenèse hépatique.']],[[0,2],[1,3],[2,4],[3,5]],291);
+const lungPanel=(x,insp)=>bcPanel(x,14,244,298)+L(x+122,38,insp?'Inspiration':'Expiration')+
+ path('M'+(x+122)+' 58V103M'+(x+122)+' 100L'+(x+84)+' 133M'+(x+122)+' 100L'+(x+160)+' 133',phBlue,6)+
+ el(x+74,168,insp?48:37,insp?79:57,'#e9c2ce',phRed,2)+el(x+170,168,insp?48:37,insp?79:57,'#e9c2ce',phRed,2)+
+ path('M'+(x+23)+' 248Q'+(x+122)+' '+(insp?238:171)+' '+(x+221)+' 248',phGreen,5)+
+ (insp?A(x+122,44,x+122,76,phBlue)+A(x+122,239,x+122,275,phGreen):A(x+122,78,x+122,45,phBlue)+A(x+122,250,x+122,213,phGreen));
+add('pr-mechanics','Mécanique ventilatoire','Inspiration : diaphragme abaissé et volume thoracique accru ; expiration calme surtout passive.',
+ lungPanel(10,true)+lungPanel(266,false),
+ [physP('Flux inspiratoire','Pression alvéolaire transitoirement inférieure à l’atmosphère.',132,63),physP('Expansion pulmonaire','Le volume augmente avec la pression transpulmonaire.',81,168),physP('Diaphragme contracté','S’abaisse durant l’inspiration.',132,248),physP('Flux expiratoire','Pression alvéolaire transitoirement supérieure à l’atmosphère.',388,63),physP('Diaphragme relâché','Remonte pendant l’expiration calme.',388,210)],326);
+add('pr-vol','Volumes et capacités pulmonaires','Exemple indicatif adulte : les volumes individuels dépendent notamment de la taille et de l’âge.',
+ A(70,278,70,20)+L(41,25,'L')+
+ [[225,53,'VR','#d4c3ed'],[172,53,'VRE','#f1dcc7'],[149,23,'VT','#d6e8f4'],[29,120,'VRI','#e9c2ce']].map(([y,h,t,c])=>rect(125,y,190,h,c,0,C.dark,1)+L(220,y+h/2+5,t)).join('')+
+ [[278,'0'],[225,'1,2'],[172,'2,4'],[149,'2,9'],[29,'5,5']].map(([y,t])=>bcDash(70,y,120,y)+L(44,y+5,t)).join('')+
+ path('M328 29H343V225H328M362 172H377V278H362M408 29H423V278H408',C.purple,2)+L(359,118,'CV')+L(394,263,'CRF')+L(451,150,'CPT'),
+ [physP('Volume de réserve inspiratoire','Volume inspiré au-delà du volume courant.',230,78,['VRI']),physP('Volume courant','Volume mobilisé à chaque cycle calme.',230,158,['VT']),physP('Volume de réserve expiratoire','Volume expiré en plus après expiration calme.',230,198,['VRE']),physP('Volume résiduel','Reste après expiration maximale, non mesuré par spirométrie simple.',230,253,['VR']),physP('Capacité vitale','VRI + VT + VRE.',343,126,['CV']),physP('Capacité résiduelle fonctionnelle','VRE + VR.',377,225,['CRF'])],304);
+const alveolusPhys=(x,y,air,blood)=>el(x,y,59,59,'#e6d9f3',C.purple,2)+path('M'+(x-12)+' '+(y-55)+'V'+(y-105)+'M'+(x+12)+' '+(y-55)+'V'+(y-105),phBlue,3)+
+ (air?A(x,y-106,x,y-62,phBlue):path('M'+(x-12)+' '+(y-81)+'L'+(x+12)+' '+(y-81),phRed,4))+
+ path('M'+(x-65)+' '+(y+32)+'Q'+x+' '+(y+108)+' '+(x+65)+' '+(y+32),blood?phRed:'#b6b0bd',10)+
+ (blood?A(x-49,y+52,x-15,y+72,phRed):path('M'+(x-68)+' '+(y+26)+'L'+(x-52)+' '+(y+44),C.dark,5));
+add('pr-vq','Rapport ventilation/perfusion','Trois situations idéalisées ; V = ventilation alvéolaire, Q = débit sanguin.',
+ alveolusPhys(92,151,false,true)+alveolusPhys(260,151,true,true)+alveolusPhys(428,151,true,false)+L(92,258,'V/Q = 0')+L(260,258,'V/Q accordés')+L(428,258,'V/Q → ∞'),
+ [physP('Shunt','Perfusion sans ventilation ; V/Q = 0.',92,150,['effet shunt']),physP('Unité fonctionnelle','Ventilation et perfusion permettent les échanges.',260,150,['rapport normal']),physP('Espace mort alvéolaire','Ventilation sans perfusion ; V/Q tend vers l’infini.',428,150,['espace mort'])],282);
+add('pr-hb','Courbe de dissociation de l’oxyhémoglobine','Relation qualitative entre PO₂ et saturation ; déplacement à droite si affinité diminuée.',
+ bcGraph('PO₂ (mmHg)','SaO₂ (%)')+[[285,'0'],[161,'50'],[37,'100']].map(([y,t])=>bcDash(65,y,480,y)+L(39,y+5,t)).join('')+
+ [[65,'0'],[230,'40'],[460,'100']].map(([x,t])=>L(x,300,t)).join('')+
+ path('M65 285C93 281 124 117 210 66S390 39 473 37',phBlue,3)+path('M65 285C103 285 149 155 233 82S397 41 473 37',C.purple,4)+path('M65 285C135 284 166 221 248 116S405 49 473 39',phRed,3)+L(172,48,'Gauche')+L(347,121,'Droite'),
+ [physP('Déplacement à gauche','Affinité Hb–O₂ plus élevée, P50 plus faible.',150,127),physP('Zone de pente forte','Facilite la libération tissulaire d’O₂ quand PO₂ baisse.',200,115),physP('Plateau','Maintien d’une forte saturation aux PO₂ élevées.',410,41),physP('Déplacement à droite','CO₂, H⁺, température ou 2,3-BPG augmentés ; P50 augmente.',271,98)],332);
+flowPhys('pr-control','Régulation ventilatoire par le CO₂','Boucle négative ; les chémorécepteurs périphériques renseignent aussi sur la PaO₂.',
+ [[260,44,'PaCO₂ ↑',150,48,'pink','Hausse de PaCO₂','Stimulus ventilatoire majeur.'],[260,121,'pH LCR ↓',150,48,'blue','Chémorécepteurs centraux','Sensibles à la baisse de pH du milieu cérébral.'],[260,198,'Centres bulbaires',184,46,'purple','Réseau respiratoire','Intègre les entrées et commande les muscles.'],[260,276,'Ventilation ↑',168,48,'green','Augmentation de la ventilation alvéolaire','Favorise la baisse de PaCO₂.'],[260,351,'PaCO₂ ↓',150,48,'gold','Rétrocontrôle négatif','Réduit le stimulus initial.']],[[0,1],[1,2],[2,3],[3,4]],391);
+add('pk-nephron','Parcours du filtrat dans un néphron','Schéma topologique non à l’échelle ; cortex en haut, médullaire en bas.',
+ rect(14,22,492,120,'#f1e8f6',8,'none')+rect(14,142,492,183,'#f6eadb',8,'none')+L(461,44,'Cortex')+L(450,317,'Médullaire')+
+ cir(87,84,38,'#f3dbe3',phRed,2)+path('M43 69C95 32 114 99 72 113S47 66 111 70',phRed,5)+A(27,65,57,65,phRed)+A(112,60,146,49,phRed)+
+ path('M123 96Q153 68 173 98T207 98T241 98L241 265Q241 294 271 294Q301 294 301 265V98Q322 66 344 98T386 98T414 98V304',phGold,10)+
+ path('M123 96Q153 68 173 98T207 98T241 98L241 265Q241 294 271 294Q301 294 301 265V98Q322 66 344 98T386 98T414 98V304','#fff9ec',4)+A(414,270,414,305,phGreen),
+ [physP('Glomérule','Ensemble de capillaires où se forme le filtrat.',87,84),physP('Tube proximal','Réabsorption massive de solutés et d’eau.',180,93),physP('Branche descendante de Henle','Perméable à l’eau, notamment dans le segment fin.',241,208,['branche descendante']),physP('Branche ascendante de Henle','Segment épais : réabsorption Na⁺, K⁺, Cl⁻, peu perméable à l’eau.',301,208,['branche ascendante']),physP('Tube distal','Ajustements fins de la composition tubulaire.',354,96),physP('Canal collecteur','Régulation finale du bilan hydrominéral.',414,238)],337);
+add('pk-filter','Barrière de filtration glomérulaire','Trois couches fonctionnelles entre sang et espace urinaire.',
+ rect(24,18,472,82,'#f3dbe3',9,phRed)+L(260,45,'Sang capillaire')+el(102,70,24,12,C.red)+el(401,65,23,12,C.red)+
+ [0,1,2,3,4,5,6].map(i=>rect(24+i*68,110,55,18,C.pink,5,phRed,1.3)).join('')+rect(24,147,472,20,'#b8a2df',2,C.purple,2)+
+ [0,1,2,3,4,5,6,7].map(i=>rect(28+i*60,184,47,24,C.gold,5,phGold,1.5)).join('')+
+ rect(24,222,472,81,'#dcecf6',9,phBlue)+L(260,291,'Espace de Bowman')+A(252,80,252,268,phBlue)+A(330,125,330,78,phGold),
+ [physP('Endothélium fenestré','Première couche, exclut notamment les cellules sanguines.',140,118),physP('Membrane basale glomérulaire','Matrice filtrante partagée.',212,158,['MBG']),physP('Podocytes et fentes de filtration','Pédicelles et diaphragmes contribuent à la sélectivité.',384,196,['podocytes']),physP('Pression hydrostatique capillaire','Favorise la filtration vers Bowman.',252,91,['pression hydrostatique']),physP('Pression oncotique plasmatique','S’oppose à la filtration nette.',330,102,['pression oncotique']),physP('Ultrafiltrat','Eau et petites molécules, très pauvre en protéines.',252,266,['filtrat glomerulaire'])],315);
+add('pk-loop','Anse de Henle et gradient médullaire','Le transport de solutés et les différences de perméabilité contribuent au gradient corticomédullaire.',
+ rect(16,25,488,300,'#f4e3c9',10,'none')+rect(16,25,488,71,'#f2eaf7',8,'none')+L(442,46,'Cortex')+L(431,312,'Médullaire')+
+ path('M143 52V244Q143 281 186 281Q229 281 229 244V52',phGold,23)+path('M143 52V244Q143 281 186 281Q229 281 229 244V52','#fff8e9',9)+
+ A(143,106,143,161,phBlue)+A(229,212,229,157,phGreen)+A(132,155,64,155,phBlue)+A(241,155,318,155,phRed)+
+ L(65,137,'H₂O')+L(318,138,'Na⁺ K⁺ Cl⁻')+path('M379 61V282',phBlue,17)+A(391,218,471,218,phBlue)+L(446,203,'H₂O*')+L(352,291,'ADH*'),
+ [physP('Branche descendante fine','Laisse sortir l’eau selon le gradient osmotique.',143,149,['branche descendante']),physP('Branche ascendante épaisse','Réabsorbe les sels via notamment NKCC2, peu perméable à l’eau.',229,149,['branche ascendante']),physP('Gradient osmotique médullaire','Favorise la concentration de l’urine en présence d’ADH.',320,269,['gradient medullaire']),physP('Canal collecteur','La réabsorption d’eau dépend notamment de l’ADH.',379,219)],336);
+add('pk-adh','ADH et aquaporines du collecteur','L’ADH agit sur les récepteurs V2 basolatéraux des cellules principales.',
+ rect(129,40,246,247,'#e6d9f3',11,C.purple,2)+L(63,23,'Urine')+L(252,23,'Cellule')+L(448,23,'Sang')+
+ B(375,91,79,44,'V2','blue')+cir(442,91,15,C.pink)+A(425,91,417,91,phRed)+A(334,96,280,150)+B(252,173,145,43,'AMPc / PKA','green')+A(178,173,151,173)+
+ B(129,173,78,43,'H₂O','blue')+A(35,173,88,173,phBlue)+A(170,202,229,240,phBlue)+B(375,241,80,42,'H₂O','blue')+A(298,241,333,241,phBlue)+A(417,241,483,241,phBlue),
+ [physP('ADH','Vasopressine circulante.',442,91,['vasopressine']),physP('Récepteur V2','Couplé à Gs, active la production d’AMPc.',375,91,['V2']),physP('AMPc–PKA','Signal conduisant à l’insertion d’AQP2 apicales.',252,173,['AMPc','PKA']),physP('Aquaporine 2','Canal apical régulé favorisant l’entrée d’eau.',129,173,['AQP2']),physP('Aquaporines basolatérales','AQP3/AQP4 permettent la sortie d’eau vers interstitium.',375,241,['AQP3','AQP4'])],309);
+flowPhys('pk-acid','Équilibre acido-basique rénal','Deux mécanismes distincts : récupérer le bicarbonate filtré et générer un bicarbonate net lors de l’excrétion acide.',
+ [[128,46,'HCO₃⁻ filtré',185,52,'blue','Bicarbonate filtré','La plupart est récupérée au tube proximal.'],[128,150,'H⁺ sécrété|CO₂ + H₂O',184,62,'purple','Récupération du bicarbonate','Les réactions luminales permettent le retour du HCO₃⁻ vers le sang.'],[128,267,'HCO₃⁻ → sang',185,53,'green','Réabsorption','Récupère une base déjà présente, sans création nette.'],[388,46,'Glutamine',173,52,'gold','Ammoniogenèse','Le métabolisme de la glutamine produit NH₄⁺ et bicarbonate.'],[388,150,'NH₄⁺ urinaire',173,62,'pink','Excrétion acide','L’excrétion de NH₄⁺ élimine de l’acide net.'],[388,267,'HCO₃⁻ neuf',173,53,'green','Nouveau bicarbonate','Compense la charge acide lorsque NH₄⁺ est excrété.']],[[0,1],[1,2],[3,4],[4,5]],315);
+add('pm-sarcomere','Le sarcomère : filaments et bandes','Comparaison stylisée à longueur de filaments conservée.',
+ [0,1].map(i=>{let y=73+i*153,xl=i?90:40,xr=i?430:480;return L(260,y-43,i?'Raccourci':'Au repos')+path('M'+xl+' '+(y-27)+'V'+(y+53)+'M'+xr+' '+(y-27)+'V'+(y+53),C.purple,6)+path('M260 '+(y-27)+'V'+(y+53),C.dark,2)+[0,1,2].map(j=>{let yy=y+j*19;return path('M'+xl+' '+yy+'H'+(xl+150)+'M'+xr+' '+yy+'H'+(xr-150),phRed,4)+path('M160 '+(yy+8)+'H360',phBlue,7)}).join('')+path('M160 '+(y+66)+'V'+(y+72)+'H360V'+(y+66),phBlue,1.8)}).join('')+L(260,317,'Bande A : longueur constante'),
+ [physP('Strie Z','Limite d’un sarcomère.',40,83,['disque Z']),physP('Filament fin','Actine et protéines régulatrices, ancré à Z.',107,73,['actine']),physP('Filament épais','Myosine centrée autour de la ligne M.',260,101,['myosine']),physP('Ligne M','Centre du sarcomère.',260,48),physP('Bande A','Correspond à toute la longueur des filaments épais.',260,145),physP('Raccourcissement','Les stries Z se rapprochent ; les filaments gardent leur longueur.',430,227)],337);
+flowPhys('pm-coupling','Couplage excitation–contraction squelettique','Du PA musculaire à la force puis à la relaxation.',
+ [[260,38,'PA / tubule T',170,48,'blue','Tubule T','Conduit la dépolarisation au cœur de la fibre.'],[260,107,'Cav1.1 → RyR1',179,48,'purple','Récepteur à la ryanodine','RyR1 libère Ca²⁺ réticulaire.',['RyR1']],[260,176,'Ca²⁺ cytosolique ↑',192,48,'pink','Calcium cytosolique','Se fixe à la troponine C.',['calcium']],[132,259,'Actine / myosine',187,58,'gold','Ponts actine-myosine','Produisent une force en hydrolysant l’ATP.'],[390,259,'Pompe Ca²⁺',165,58,'green','SERCA','Recapture le calcium vers le réticulum, favorisant relaxation.']],[[0,1],[1,2],[2,3],[2,4]],310);
+add('pm-reflex','Réflexe myotatique et inhibition réciproque','L’afférence Ia excite directement le motoneurone homonyme et recrute un interneurone inhibiteur.',
+ rect(294,26,202,280,'#e8def3',21,C.purple,2)+L(398,47,'Moelle')+
+ B(105,83,164,50,'Muscle étiré','pink')+el(107,149,67,22,'#dcecf6',phBlue,2)+path('M151 149H319Q345 149 345 106H389',phBlue,3)+A(365,106,389,106,phBlue)+
+ cir(414,106,22,C.gold)+path('M390 106H360Q321 106 321 74H190',phRed,3)+A(219,74,190,74,phRed)+
+ cir(345,180,18,C.green)+A(345,149,345,160,phBlue)+path('M362 180H414V217M404 217H424',phGreen,3)+cir(414,242,22,C.gold)+path('M390 242H190',phRed,3)+B(105,242,165,48,'Antagoniste','gray'),
+ [physP('Fuseau neuromusculaire','Capte la variation de longueur du muscle.',107,149,['fuseau']),physP('Afférence Ia','Conduit l’information vers la moelle.',243,149,['Ia']),physP('Motoneurone α homonyme','Active les fibres extrafusales du muscle étiré.',414,106,['motoneurone alpha']),physP('Interneurone inhibiteur','Permet l’inhibition du motoneurone antagoniste.',345,180),physP('Inhibition réciproque','Facilite la relaxation de l’antagoniste.',414,218)],320);
+flowPhys('pm-vision','Phototransduction en présence de lumière','Le photorécepteur s’hyperpolarise en réponse à la lumière.',
+ [[260,39,'Photon',132,46,'gold','Opsine','Absorption du photon par le pigment photosensible.'],[260,112,'Transducine / PDE',190,50,'purple','Transducine','Active la phosphodiestérase, qui hydrolyse le GMPc.',['PDE']],[260,187,'GMPc ↓',149,47,'blue','Diminution du GMPc','Ferme des canaux cationiques.'],[260,263,'Canaux fermés',175,49,'pink','Hyperpolarisation','Le courant d’obscurité diminue.'],[260,337,'Glutamate ↓',177,48,'green','Libération de glutamate réduite','Modification de l’activité des voies bipolaires ON/OFF.']],[[0,1],[1,2],[2,3],[3,4]],379);
+add('pm-hearing','Transmission auditive et tonotopie','Coupe topologique : la cochlée est représentée déroulée.',
+ path('M24 113H108V189H24',phGold,3,'#f5e5bb')+path('M108 103L127 195',phRed,5)+path('M117 149L153 110L181 150L206 129',C.dark,9)+el(208,141,11,26,C.blue,phBlue,2)+
+ path('M220 107Q343 68 490 142Q500 166 487 190Q345 245 220 189Z',phBlue,3,'#dcecf6')+path('M226 150Q353 133 489 165',phRed,4)+
+ [251,286,321,356,391,426,461].map((x,i)=>path('M'+x+' '+(150+i*1.5)+'v-17m-4 0v-7m8 7v-10',C.purple,3)).join('')+
+ L(259,95,'Aigus')+L(468,122,'Graves')+L(346,265,'Déroulé de la cochlée'),
+ [physP('Tympan','Vibre sous l’action du son.',117,149),physP('Osselets','Marteau, enclume, étrier transmettent les vibrations.',170,133),physP('Fenêtre ovale','Met en mouvement les liquides cochléaires.',209,141),physP('Membrane basilaire','Sélectivité fréquentielle : base aiguë et apex grave.',346,155),physP('Cellules ciliées','Transduction mécanique en signal électrique.',391,138),physP('Apex cochléaire','Représentation des fréquences basses.',480,168,['apex'])],288);
+
 const states={};
 const state=k=>states[k]||(states[k]={mode:'observe',index:0,found:[],msg:'',order:maps[k].points.map((_,i)=>i)});
 function resetOrder(k,s){s.order=maps[k].points.map((_,i)=>i);if(s.mode==='find'){for(let i=s.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.order[i],s.order[j]]=[s.order[j],s.order[i]];}}}
